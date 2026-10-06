@@ -1,0 +1,32 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Dependencies & Builds
+node_modules/
+target/
+dist/
+build/
+.expo/
+android/.gradle/
+android/app/build/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Testing & Logs
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Media uploads
+uploads/
+
+

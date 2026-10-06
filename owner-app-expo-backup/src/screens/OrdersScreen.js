@@ -1,0 +1,12 @@
+import React,{useEffect,useState} from "react";
+import {View,Text,TouchableOpacity,FlatList,StyleSheet,Alert} from "react-native";
+import {getOrders,updateOrderStatus} from "../api/adminApi";
+const statuses=["PLACED","ACCEPTED","PACKING","OUT_FOR_DELIVERY","DELIVERED","CANCELLED"];
+export default function OrdersScreen(){
+ const [items,setItems]=useState([]),[filter,setFilter]=useState("");
+ async function load(){try{setItems(await getOrders(filter||undefined))}catch(e){Alert.alert("Orders",e.message)}}
+ useEffect(()=>{load()},[filter]);
+ async function status(id,status){try{await updateOrderStatus(id,status);load()}catch(e){Alert.alert("Update failed",e.message)}}
+ return <View style={s.bg}><Text style={s.h}>Order Management</Text><View style={s.filters}><TouchableOpacity style={[s.filter,!filter&&s.sel]} onPress={()=>setFilter("")}><Text>All</Text></TouchableOpacity>{statuses.map(x=><TouchableOpacity key={x} style={[s.filter,filter===x&&s.sel]} onPress={()=>setFilter(x)}><Text>{x.replaceAll("_"," ")}</Text></TouchableOpacity>)}</View><FlatList data={items} keyExtractor={x=>String(x.id)} contentContainerStyle={{padding:15}} renderItem={({item:o})=><View style={s.card}><View style={s.row}><Text style={s.order}>#{o.id} • {o.customerName}</Text><Text style={s.status}>{o.status}</Text></View><Text style={s.muted}>{o.customerPhone} • {o.paymentMethod}/{o.paymentStatus}</Text><Text style={s.muted}>{o.deliveryAddress}</Text><Text style={s.total}>₹{Number(o.total).toLocaleString("en-IN")}</Text><View style={s.actions}>{statuses.filter(x=>x!==o.status).map(x=><TouchableOpacity key={x} onPress={()=>status(o.id,x)}><Text style={s.action}>{x.replaceAll("_"," ")}</Text></TouchableOpacity>)}</View></View>}/></View>
+}
+const s=StyleSheet.create({bg:{flex:1,backgroundColor:"#F5F7FA"},h:{fontSize:25,fontWeight:"900",padding:18,paddingTop:55,backgroundColor:"#fff"},filters:{flexDirection:"row",flexWrap:"wrap",padding:10,gap:6},filter:{backgroundColor:"#fff",borderWidth:1,borderColor:"#E4E7EC",borderRadius:15,paddingHorizontal:10,paddingVertical:7},sel:{borderColor:"#1769E0",backgroundColor:"#EEF4FF"},card:{backgroundColor:"#fff",borderRadius:15,padding:15,marginBottom:10},row:{flexDirection:"row",justifyContent:"space-between"},order:{fontWeight:"900",fontSize:16,flex:1},status:{color:"#1769E0",fontWeight:"900"},muted:{color:"#667085",marginTop:5},total:{fontWeight:"900",fontSize:19,marginTop:8},actions:{flexDirection:"row",flexWrap:"wrap",gap:8,marginTop:12},action:{color:"#1769E0",fontWeight:"800",fontSize:12}});

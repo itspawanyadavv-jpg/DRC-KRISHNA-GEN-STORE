@@ -1,0 +1,16 @@
+{
+  "name": "drc-krishna-gen-store-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start:backend": "cd backend && mvn spring-boot:run",
+    "start:customer-web": "cd customer-app && npm run dev",
+    "start:owner-web": "cd owner-app && npm run dev",
+    "start:mobile": "cd mobile && npx expo start",
+    "start:mobile:android": "cd mobile && npx expo start --android",
+    "test:backend": "cd backend && mvn test",
+    "test:customer-web": "cd customer-app && npm test",
+    "test:owner-web": "cd owner-app && npm test",
+    "test:mobile": "cd mobile && npm test"
+  }
+}

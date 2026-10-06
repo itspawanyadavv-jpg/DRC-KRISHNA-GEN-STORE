@@ -1,0 +1,27 @@
+# Final Release Checklist
+
+- [ ] Copy `.env.example` to `.env` and set unique secrets.
+- [ ] Set real store latitude/longitude and delivery policy.
+- [ ] Set production CORS to your app/web origins.
+- [ ] Configure Razorpay live key, secret, and webhook secret.
+- [ ] Configure SMTP and test password reset.
+- [ ] Set `EXPO_NOTIFICATIONS_ENABLED=true`.
+- [ ] Run `docker compose up --build -d`.
+- [ ] Verify `/api/health`.
+- [ ] Create/login as owner.
+- [ ] Add category and product.
+- [ ] Upload product image.
+- [ ] Login as customer and verify image.
+- [ ] Add product to cart.
+- [ ] Add delivery address inside radius.
+- [ ] Complete COD order.
+- [ ] Complete Razorpay test payment.
+- [ ] Move order through ACCEPTED → PACKING → OUT_FOR_DELIVERY → DELIVERED.
+- [ ] Verify customer and owner notifications.
+- [ ] Verify customer cancellation and stock restoration.
+- [ ] Verify paid-order cancellation/refund workflow.
+- [ ] Configure HTTPS reverse proxy and DNS.
+- [ ] Configure database/media backups.
+- [ ] Run `npx eas project:init` in each Expo app.
+- [ ] Build preview APK and test on a physical Android phone.
+- [ ] Build production AAB/APK.
