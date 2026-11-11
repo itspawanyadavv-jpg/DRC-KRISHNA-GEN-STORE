@@ -122,6 +122,9 @@ export function StorefrontLayout() {
           <div>
             <strong>DRC Krishna Gen Store</strong>
             <p>Fresh essentials, everyday value, delivered locally.</p>
+            <p style={{ marginTop: "4px" }}>
+              📞 Store Support: <a href="tel:+917503797407" style={{ color: "inherit", fontWeight: 700, textDecoration: "underline" }}>+91 75037 97407</a>
+            </p>
           </div>
           <p>Secure checkout · Local delivery · Trusted service</p>
         </div>

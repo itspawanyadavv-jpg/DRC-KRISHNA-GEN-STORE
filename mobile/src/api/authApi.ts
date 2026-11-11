@@ -8,6 +8,12 @@ export const authApi = {
       body: JSON.stringify({ email, password }),
     }),
 
+  loginWithGoogle: (idToken?: string, accessToken?: string) =>
+    apiRequest<AuthResponse>("/api/auth/google", {
+      method: "POST",
+      body: JSON.stringify({ idToken, accessToken }),
+    }),
+
   register: (name: string, email: string, phone: string, password: string) =>
     apiRequest<AuthResponse>("/api/auth/register", {
       method: "POST",

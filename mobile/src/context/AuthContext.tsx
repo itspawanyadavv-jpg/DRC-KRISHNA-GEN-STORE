@@ -10,6 +10,7 @@ interface AuthContextType {
   token: string | null;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<AuthResponse>;
+  loginWithGoogle: (idToken?: string, accessToken?: string) => Promise<AuthResponse>;
   register: (name: string, email: string, phone: string, password: string) => Promise<AuthResponse>;
   logout: () => Promise<void>;
   refreshAuth: () => Promise<void>;
@@ -60,6 +61,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return res;
   }
 
+  async function loginWithGoogle(idToken?: string, accessToken?: string): Promise<AuthResponse> {
+    const res = await authApi.loginWithGoogle(idToken, accessToken);
+    await storage.setToken(res.token);
+    await storage.setUser(res);
+    setToken(res.token);
+    setUser(res);
+    return res;
+  }
+
   async function register(
     name: string,
     email: string,
@@ -88,6 +98,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         token,
         isLoading,
         login,
+        loginWithGoogle,
         register,
         logout,
         refreshAuth: loadStoredAuth,

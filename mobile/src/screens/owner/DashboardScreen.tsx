@@ -9,7 +9,7 @@ import {
   Alert,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useNavigation } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { OwnerStackParamList } from "../../navigation/types";
 import { adminApi } from "../../api/adminApi";
@@ -59,6 +59,12 @@ export const DashboardScreen: React.FC = () => {
   useEffect(() => {
     loadDashboardData();
   }, [loadDashboardData]);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadDashboardData();
+    }, [loadDashboardData])
+  );
 
   const onRefresh = () => {
     setRefreshing(true);
@@ -116,7 +122,7 @@ export const DashboardScreen: React.FC = () => {
               </Text>
               <TouchableOpacity
                 style={styles.insightBtn}
-                onPress={() => navigation.navigate("OwnerProducts" as any)}
+                onPress={() => navigation.navigate("OwnerTabs" as any, { screen: "ProductsTab" })}
                 activeOpacity={0.8}
               >
                 <Text style={styles.insightBtnText}>

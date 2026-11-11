@@ -1,0 +1,42 @@
+{
+    email amanyadav182000@gmail.com
+}
+
+# Secure HTTPS for Customer Store & Backend API
+13-206-156-137.sslip.io {
+    handle /api/* {
+        reverse_proxy backend:8080
+    }
+    handle /uploads/* {
+        reverse_proxy backend:8080
+    }
+    handle {
+        reverse_proxy customer-web:80
+    }
+}
+
+# Secure HTTPS for Store Owner Admin Portal
+admin-13-206-156-137.sslip.io {
+    handle /api/* {
+        reverse_proxy backend:8080
+    }
+    handle /uploads/* {
+        reverse_proxy backend:8080
+    }
+    handle {
+        reverse_proxy owner-web:80
+    }
+}
+
+# Backwards compatibility for raw IP access on HTTP port 80
+http://13.206.156.137 {
+    handle /api/* {
+        reverse_proxy backend:8080
+    }
+    handle /uploads/* {
+        reverse_proxy backend:8080
+    }
+    handle {
+        reverse_proxy customer-web:80
+    }
+}

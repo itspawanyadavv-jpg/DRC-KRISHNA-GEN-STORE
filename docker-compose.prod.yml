@@ -1,0 +1,36 @@
+# Production Docker Compose overrides for AWS EC2 Deployment with Automatic HTTPS (Caddy)
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - customer-web
+      - owner-web
+      - backend
+
+  customer-web:
+    # Caddy fronts port 80 and 443; customer-web connects over the internal docker network
+    ports: []
+    expose:
+      - "80"
+
+  owner-web:
+    ports:
+      - "3001:80"
+
+  backend:
+    ports:
+      - "8080:8080"
+
+volumes:
+  caddy_data:
+  caddy_config:

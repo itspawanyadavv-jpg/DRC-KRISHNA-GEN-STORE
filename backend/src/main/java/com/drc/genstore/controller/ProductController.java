@@ -20,14 +20,18 @@ public class ProductController {
         this.service = service;
     }
 
-    // GET /api/products?q=rice&categoryId=2&page=0&size=20
+    // GET /api/products?q=rice&categoryId=2&page=0&size=20&sort=name|newest
     @GetMapping
     public Page<ProductResponse> search(@RequestParam(required = false) String q,
                                         @RequestParam(required = false) Long categoryId,
                                         @RequestParam(defaultValue = "0") int page,
-                                        @RequestParam(defaultValue = "20") int size) {
+                                        @RequestParam(defaultValue = "20") int size,
+                                        @RequestParam(defaultValue = "name") String sort) {
         size = Math.min(Math.max(size, 1), 100);
-        return service.search(q, categoryId, PageRequest.of(Math.max(page, 0), size, Sort.by("name")));
+        Sort sortBy = "newest".equalsIgnoreCase(sort)
+                ? Sort.by(Sort.Direction.DESC, "id")
+                : Sort.by("name");
+        return service.search(q, categoryId, PageRequest.of(Math.max(page, 0), size, sortBy));
     }
 
     @GetMapping("/{id}")

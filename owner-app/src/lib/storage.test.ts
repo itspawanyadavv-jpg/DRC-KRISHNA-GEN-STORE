@@ -8,19 +8,19 @@ function makeToken(exp: number): string {
 describe("owner session storage", () => {
   it("restores a valid administrator session", () => {
     const token = makeToken(Math.floor(Date.now() / 1000) + 3_600);
-    saveSession({ token, name: "Store Owner", email: "mayank@gmail.com", role: "ADMIN" });
+    saveSession({ token, name: "Store Owner", email: "itspawanyadavv@gmail.com", role: "ADMIN" });
 
     expect(loadSession()).toEqual({
       token,
       name: "Store Owner",
-      email: "mayank@gmail.com",
+      email: "itspawanyadavv@gmail.com",
       role: "ADMIN",
     });
   });
 
   it("clears expired sessions", () => {
     const token = makeToken(Math.floor(Date.now() / 1000) - 1);
-    saveSession({ token, name: "Store Owner", email: "mayank@gmail.com", role: "ADMIN" });
+    saveSession({ token, name: "Store Owner", email: "itspawanyadavv@gmail.com", role: "ADMIN" });
 
     expect(isTokenExpired(token)).toBe(true);
     expect(loadSession()).toBeNull();

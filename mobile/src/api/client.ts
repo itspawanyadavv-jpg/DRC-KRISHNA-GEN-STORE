@@ -1,13 +1,18 @@
 import { storage } from "../utils/storage";
 import { ApiErrorBody } from "../types";
 
-export const BASE_URL = process.env.EXPO_PUBLIC_API_URL || "http://192.168.1.41:8080";
+export const BASE_URL = process.env.EXPO_PUBLIC_API_URL || "https://13-206-156-137.sslip.io";
 
 type UnauthorizedListener = () => void;
 let unauthorizedListener: UnauthorizedListener | null = null;
 
 export function setUnauthorizedListener(listener: UnauthorizedListener | null) {
   unauthorizedListener = listener;
+}
+
+export async function notifyUnauthorized(): Promise<void> {
+  await storage.clearAuth();
+  unauthorizedListener?.();
 }
 
 export function resolveMediaUrl(url: string | null | undefined): string | null {
@@ -79,8 +84,7 @@ export async function apiRequest<T>(
 
   if (!response.ok) {
     if (response.status === 401 && !endpoint.includes("/recommendations")) {
-      await storage.clearAuth();
-      unauthorizedListener?.();
+      await notifyUnauthorized();
     }
 
     const errorBody = data as ApiErrorBody;

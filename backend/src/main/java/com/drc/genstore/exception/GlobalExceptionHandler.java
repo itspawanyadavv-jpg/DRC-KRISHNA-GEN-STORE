@@ -5,6 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -17,6 +19,22 @@ public class GlobalExceptionHandler {
                 return ResponseEntity.status(ex.getStatus()).body(Map.of(
                                 "message", ex.getMessage(),
                                 "error", ex.getMessage()));
+        }
+
+        @ExceptionHandler(MaxUploadSizeExceededException.class)
+        public ResponseEntity<Map<String, String>> handleMaxUploadSize(MaxUploadSizeExceededException ex) {
+                String msg = "Image must be 10 MB or smaller";
+                return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).body(Map.of(
+                                "message", msg,
+                                "error", msg));
+        }
+
+        @ExceptionHandler(MultipartException.class)
+        public ResponseEntity<Map<String, String>> handleMultipart(MultipartException ex) {
+                String msg = "Invalid file upload request. Please select an image and try again.";
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
+                                "message", msg,
+                                "error", msg));
         }
 
         @ExceptionHandler(MethodArgumentNotValidException.class)

@@ -21,7 +21,15 @@ export function OrderDetailsPage() {
   const [searchParams] = useSearchParams();
   const [paymentBusy, setPaymentBusy] = useState(false);
   const [actionError, setActionError] = useState<string>();
-  const order = useQuery({ queryKey: ["orders", id], queryFn: () => getOrder(id), enabled: Number.isFinite(id) });
+  const order = useQuery({
+    queryKey: ["orders", id],
+    queryFn: () => getOrder(id),
+    enabled: Number.isFinite(id),
+    refetchInterval: (query) => {
+      const status = query.state.data?.status;
+      return status === "DELIVERED" || status === "CANCELLED" ? false : 8000;
+    },
+  });
   const cancel = useMutation({
     mutationFn: () => cancelOrder(id),
     onSuccess: (data) => { queryClient.setQueryData(["orders", id], data); void queryClient.invalidateQueries({ queryKey: ["orders"] }); },

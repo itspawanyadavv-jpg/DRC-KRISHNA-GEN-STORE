@@ -1,5 +1,9 @@
 # DRC Krishna Gen Store - Run and deploy
 
+## Cloud Deployment Guides
+- **AWS EC2 Deployment**: See the complete **[AWS EC2 Deployment Guide](file:///d:/PROJECTS/RESUME%20PROJECTS/DRC%20MAIN/DRC/AWS_DEPLOYMENT_GUIDE.md)** or run `provision-aws-ec2.ps1` to launch the infrastructure and `deploy-aws-ec2.sh` on the server.
+- **Azure VM Deployment**: See the dedicated **[Azure VM Deployment Guide](file:///d:/PROJECTS/RESUME%20PROJECTS/DRC%20MAIN/DRC/AZURE_DEPLOYMENT_GUIDE.md)** or run `deploy-azure-vm.sh`.
+
 ## 1. Docker delivery
 
 Install Docker Desktop, copy the environment template, and replace the example secrets:

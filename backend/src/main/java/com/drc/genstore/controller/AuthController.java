@@ -1,6 +1,7 @@
 package com.drc.genstore.controller;
 
 import com.drc.genstore.dto.auth.AuthResponse;
+import com.drc.genstore.dto.auth.GoogleAuthRequest;
 import com.drc.genstore.dto.auth.LoginRequest;
 import com.drc.genstore.dto.auth.RegisterRequest;
 import com.drc.genstore.dto.auth.ChangePasswordRequest;
@@ -38,4 +39,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest r) { return service.login(r); }
+
+    @PostMapping("/google")
+    public AuthResponse googleLogin(@Valid @RequestBody GoogleAuthRequest r) { return service.loginWithGoogle(r); }
 }

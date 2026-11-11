@@ -2,7 +2,7 @@ import { expect, test, type Page, type Route } from "@playwright/test";
 
 const owner = {
   name: "Store Owner",
-  email: "mayank@gmail.com",
+  email: "itspawanyadavv@gmail.com",
   role: "ADMIN",
 };
 

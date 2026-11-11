@@ -42,7 +42,7 @@ export function LoginPage() {
         {resetSucceeded && <div className="notice notice--success" role="status">Password reset complete. Use your new password to sign in.</div>}
         <form className="form-stack" onSubmit={submit} noValidate>
           {errors.root && <div className="notice notice--error" role="alert">{errors.root.message}</div>}
-          <label>Email address<input type="email" autoComplete="email" placeholder="mayank@gmail.com" {...register("email")} />{errors.email && <span className="field-error">{errors.email.message}</span>}</label>
+          <label>Email address<input type="email" autoComplete="email" placeholder="itspawanyadavv@gmail.com" {...register("email")} />{errors.email && <span className="field-error">{errors.email.message}</span>}</label>
           <label>Password<input type="password" autoComplete="current-password" placeholder="Enter your password" {...register("password")} />{errors.password && <span className="field-error">{errors.password.message}</span>}</label>
           <div className="form-link-row"><Link to="/forgot-password">Forgot password?</Link></div>
           <button className="button button--primary button--wide" type="submit" disabled={isSubmitting}>{isSubmitting ? "Signing in…" : "Sign in to owner portal"}</button>

@@ -18,6 +18,7 @@ interface AuthContextValue {
   user: AuthResponse | null;
   ready: boolean;
   login: (email: string, password: string) => Promise<void>;
+  loginWithGoogle: (idToken?: string, accessToken?: string) => Promise<void>;
   register: (name: string, email: string, phone: string, password: string) => Promise<void>;
   logout: () => void;
 }
@@ -50,6 +51,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       ready,
       login: async (email, password) => persist(await authApi.login(email, password)),
+      loginWithGoogle: async (idToken?: string, accessToken?: string) =>
+        persist(await authApi.loginWithGoogle(idToken, accessToken)),
       register: async (name, email, phone, password) =>
         persist(await authApi.register(name, email, phone, password)),
       logout,

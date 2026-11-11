@@ -18,8 +18,27 @@ import java.util.*;
 @RestController
 @RequestMapping("/api/media")
 public class MediaController {
-    private static final Set<String> ALLOWED = Set.of("image/jpeg", "image/png", "image/webp", "image/heic",
-            "image/heif");
+    private static final long MAX_FILE_BYTES = 10L * 1024 * 1024;
+    private static final Map<String, String> CONTENT_TYPE_EXTENSIONS = Map.ofEntries(
+            Map.entry("image/jpeg", ".jpg"),
+            Map.entry("image/jpg", ".jpg"),
+            Map.entry("image/pjpeg", ".jpg"),
+            Map.entry("image/png", ".png"),
+            Map.entry("image/x-png", ".png"),
+            Map.entry("image/webp", ".webp"),
+            Map.entry("image/heic", ".heic"),
+            Map.entry("image/heif", ".heif"),
+            Map.entry("image/gif", ".gif")
+    );
+    private static final Map<String, String> FILENAME_EXTENSIONS = Map.of(
+            ".jpg", ".jpg",
+            ".jpeg", ".jpg",
+            ".png", ".png",
+            ".webp", ".webp",
+            ".heic", ".heic",
+            ".heif", ".heif",
+            ".gif", ".gif"
+    );
     private final Path root;
     private final String publicBaseUrl;
 
@@ -34,18 +53,11 @@ public class MediaController {
     public Map<String, String> upload(@RequestParam("file") MultipartFile file) throws IOException {
         if (file == null || file.isEmpty())
             throw ApiException.badRequest("Image is required");
-        if (file.getSize() > 5 * 1024 * 1024)
-            throw ApiException.badRequest("Image must be 5 MB or smaller");
-        String contentType = Optional.ofNullable(file.getContentType()).orElse("").toLowerCase(Locale.ROOT);
-        if (!ALLOWED.contains(contentType))
-            throw ApiException.badRequest("Only JPG, PNG, WEBP or HEIC images are supported");
-        String ext = switch (contentType) {
-            case "image/png" -> ".png";
-            case "image/webp" -> ".webp";
-            case "image/heic" -> ".heic";
-            case "image/heif" -> ".heif";
-            default -> ".jpg";
-        };
+        if (file.getSize() > MAX_FILE_BYTES)
+            throw ApiException.badRequest("Image must be 10 MB or smaller");
+        String ext = resolveExtension(file.getContentType(), file.getOriginalFilename());
+        if (ext == null)
+            throw ApiException.badRequest("Only JPG, PNG, WEBP, GIF or HEIC images are supported");
         String name = UUID.randomUUID() + ext;
         Path target = root.resolve(name).normalize();
         if (!target.getParent().equals(root))
@@ -54,6 +66,25 @@ public class MediaController {
         String url = (publicBaseUrl.isBlank() ? "/uploads/" + name
                 : publicBaseUrl.replaceAll("/$", "") + "/uploads/" + name);
         return Map.of("url", url, "name", name);
+    }
+
+    private static String resolveExtension(String rawContentType, String originalFilename) {
+        if (rawContentType != null) {
+            String normalized = rawContentType.split(";")[0].trim().toLowerCase(Locale.ROOT);
+            String ext = CONTENT_TYPE_EXTENSIONS.get(normalized);
+            if (ext != null) return ext;
+            if (!normalized.isEmpty() && !"application/octet-stream".equals(normalized)) {
+                return null;
+            }
+        }
+        if (originalFilename != null) {
+            String lower = originalFilename.trim().toLowerCase(Locale.ROOT);
+            int dot = lower.lastIndexOf('.');
+            if (dot >= 0) {
+                return FILENAME_EXTENSIONS.get(lower.substring(dot));
+            }
+        }
+        return null;
     }
 
     @GetMapping("/images/{name}")

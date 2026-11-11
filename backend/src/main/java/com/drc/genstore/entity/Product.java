@@ -23,6 +23,7 @@ public class Product {
     @Column(nullable = false)
     private int stock;
 
+    @Column(length = 1000)
     private String imageUrl;
     private boolean active = true;
 

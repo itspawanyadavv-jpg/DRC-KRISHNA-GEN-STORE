@@ -61,10 +61,10 @@ public class ProductServiceImpl implements ProductService {
 
     private void apply(Product p, ProductRequest r) {
         p.setName(r.name().trim());
-        p.setDescription(r.description());
+        p.setDescription(r.description() == null || r.description().isBlank() ? null : r.description().trim());
         p.setPrice(r.price());
         p.setStock(r.stock());
-        p.setImageUrl(r.imageUrl());
+        p.setImageUrl(r.imageUrl() == null || r.imageUrl().isBlank() ? null : r.imageUrl().trim());
         if (r.reorderLevel() != null) p.setReorderLevel(r.reorderLevel());
         if (r.maxStockLevel() != null) p.setMaxStockLevel(r.maxStockLevel());
         if (r.unit() != null && !r.unit().isBlank()) p.setUnit(r.unit().trim());

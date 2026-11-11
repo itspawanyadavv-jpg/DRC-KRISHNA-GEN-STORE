@@ -30,6 +30,10 @@ export function HomePage() {
   const [search, setSearch] = useState(query);
   const [toast, setToast] = useState<string>();
 
+  useEffect(() => {
+    setSearch(query);
+  }, [query]);
+
   const products = useQuery({
     queryKey: ["products", query, categoryId, page],
     queryFn: () => getProducts({ q: query, categoryId, page }),

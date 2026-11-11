@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
+  Linking,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
@@ -117,7 +118,15 @@ export const ProfileScreen: React.FC = () => {
             <Text style={styles.infoDesc}>
               Daily groceries, fresh dairy, household essentials, packaged foods, and staples.
             </Text>
-            <Text style={styles.infoPhone}>📞 Contact Store: +91 98765 43210</Text>
+            <TouchableOpacity
+              onPress={() => Linking.openURL("tel:+917503797407")}
+              activeOpacity={0.7}
+              style={{ marginVertical: 4 }}
+            >
+              <Text style={[styles.infoPhone, { color: "#1769E0", fontWeight: "700" }]}>
+                📞 Contact Store: +91 75037 97407
+              </Text>
+            </TouchableOpacity>
             <Text style={styles.infoVersion}>App Version 1.0.0 (Production Release)</Text>
           </View>
         </View>

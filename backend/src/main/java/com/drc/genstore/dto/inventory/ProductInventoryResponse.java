@@ -2,6 +2,7 @@ package com.drc.genstore.dto.inventory;
 
 import com.drc.genstore.entity.Product;
 import com.drc.genstore.enums.StockStatus;
+import com.fasterxml.jackson.annotation.JsonGetter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -28,6 +29,15 @@ public record ProductInventoryResponse(
         double estimatedDaysUntilStockout,
         int suggestedReorderQuantity
 ) {
+    @JsonGetter("productId")
+    public Long productId() { return id; }
+
+    @JsonGetter("currentStock")
+    public int currentStock() { return stock; }
+
+    @JsonGetter("stockStatus")
+    public StockStatus stockStatus() { return status; }
+
     public static ProductInventoryResponse from(Product p, double avgDailySales, double daysUntilStockout, int suggestedReorder) {
         return new ProductInventoryResponse(
                 p.getId(),

@@ -9,25 +9,63 @@ import {
   Platform,
   Alert,
 } from "react-native";
+import * as WebBrowser from "expo-web-browser";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { AuthStackParamList } from "../../navigation/types";
 import { useAuth } from "../../context/AuthContext";
 import { Button } from "../../components/Button";
 import { Input } from "../../components/Input";
+import { storage } from "../../utils/storage";
+
+WebBrowser.maybeCompleteAuthSession();
 
 type Props = NativeStackScreenProps<AuthStackParamList, "Login">;
 
 export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
   const insets = useSafeAreaInsets();
-  const { login } = useAuth();
+  const { login, refreshAuth } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [roleHint, setRoleHint] = useState<"CUSTOMER" | "ADMIN">(
     route.params?.initialRole || "CUSTOMER"
   );
+
+  async function handleGoogleLogin() {
+    try {
+      setGoogleLoading(true);
+      const authUrl = "https://13-206-156-137.sslip.io/login?mobile=1";
+      const result = await WebBrowser.openAuthSessionAsync(authUrl, "drckrishna://");
+
+      if (result.type === "success" && result.url) {
+        const urlStr = result.url.replace("#", "?");
+        const queryIdx = urlStr.indexOf("?");
+        if (queryIdx !== -1) {
+          const queryString = urlStr.substring(queryIdx + 1);
+          const params = new URLSearchParams(queryString);
+          const token = params.get("token");
+          const userStr = params.get("user");
+          if (token) {
+            await storage.setToken(token);
+            if (userStr) {
+              try {
+                await storage.setUser(JSON.parse(userStr));
+              } catch (_) {}
+            }
+            await refreshAuth();
+            return;
+          }
+        }
+      }
+    } catch (err: any) {
+      Alert.alert("Google Sign-In", err.message || "Failed to sign in with Google.");
+    } finally {
+      setGoogleLoading(false);
+    }
+  }
 
   async function handleLogin() {
     if (!email.trim() || !password) {
@@ -47,8 +85,8 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
   }
 
   function fillDemoOwner() {
-    setEmail("mayank@gmail.com");
-    setPassword("232323");
+    setEmail("itspawanyadavv@gmail.com");
+    setPassword("");
     setRoleHint("ADMIN");
   }
 
@@ -145,9 +183,33 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
           {roleHint === "ADMIN" && (
             <TouchableOpacity style={styles.demoBtn} onPress={fillDemoOwner}>
               <Text style={styles.demoText}>
-                Use default store credentials (mayank@gmail.com)
+                Use owner email (itspawanyadavv@gmail.com)
               </Text>
             </TouchableOpacity>
+          )}
+
+          {roleHint === "CUSTOMER" && (
+            <>
+              <View style={styles.dividerRow}>
+                <View style={styles.dividerLine} />
+                <Text style={styles.dividerText}>OR</Text>
+                <View style={styles.dividerLine} />
+              </View>
+
+              <TouchableOpacity
+                style={styles.googleBtn}
+                onPress={handleGoogleLogin}
+                disabled={googleLoading}
+                activeOpacity={0.8}
+              >
+                <View style={styles.googleIconBadge}>
+                  <Text style={styles.googleIconText}>G</Text>
+                </View>
+                <Text style={styles.googleBtnText}>
+                  {googleLoading ? "Signing in..." : "Continue with Google"}
+                </Text>
+              </TouchableOpacity>
+            </>
           )}
 
           {roleHint === "CUSTOMER" && (
@@ -291,5 +353,79 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#1769E0",
     fontWeight: "700",
+  },
+  dividerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginVertical: 18,
+  },
+  dividerLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: "#E2E8F0",
+  },
+  dividerText: {
+    marginHorizontal: 12,
+    fontSize: 12,
+    color: "#94A3B8",
+    fontWeight: "600",
+  },
+  googleBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1.5,
+    borderColor: "#E2E8F0",
+    borderRadius: 12,
+    paddingVertical: 13,
+    marginBottom: 6,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 1,
+  },
+  googleIconBadge: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: "#4285F4",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 10,
+  },
+  googleIconText: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "bold",
+  },
+  googleBtnText: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#1E293B",
+  },
+  modalHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+    backgroundColor: "#FFFFFF",
+    borderBottomWidth: 1,
+    borderBottomColor: "#E2E8F0",
+  },
+  modalTitle: {
+    fontSize: 17,
+    fontWeight: "600",
+    color: "#0F172A",
+  },
+  modalCloseBtn: {
+    padding: 8,
+  },
+  modalCloseText: {
+    fontSize: 18,
+    color: "#64748B",
+    fontWeight: "bold",
   },
 });

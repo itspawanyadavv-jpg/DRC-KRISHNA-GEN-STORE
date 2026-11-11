@@ -36,7 +36,8 @@
         {
           "photosPermission": "The app accesses your photos to allow store owners to upload product pictures."
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "scheme": "drckrishna",
     "extra": {

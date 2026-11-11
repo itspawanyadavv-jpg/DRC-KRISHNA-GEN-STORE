@@ -9,6 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  Linking,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -17,6 +18,7 @@ import { OwnerStackParamList } from "../../navigation/types";
 import { productApi } from "../../api/productApi";
 import { categoryApi } from "../../api/categoryApi";
 import { uploadImage } from "../../api/mediaApi";
+import { buildProductPayload } from "../../api/mediaUploadHelpers";
 import { resolveMediaUrl } from "../../api/client";
 import { Category, ProductInput } from "../../types";
 import { Header } from "../../components/Header";
@@ -35,50 +37,120 @@ export const OwnerProductFormScreen: React.FC<Props> = ({ navigation, route }) =
   const [description, setDescription] = useState(existingProduct?.description || "");
   const [price, setPrice] = useState(existingProduct ? String(existingProduct.price) : "");
   const [stock, setStock] = useState(existingProduct ? String(existingProduct.stock) : "20");
+  const [unit, setUnit] = useState(existingProduct?.unit || "pcs");
   const [imageUrl, setImageUrl] = useState(existingProduct?.imageUrl || "");
+  const [localPreviewUri, setLocalPreviewUri] = useState<string | null>(null);
+  const [photoDirty, setPhotoDirty] = useState(false);
   const [categoryId, setCategoryId] = useState<number | undefined>(
     existingProduct?.categoryId || undefined
   );
 
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   useEffect(() => {
     categoryApi.getCategories().then(setCategories).catch(() => {});
   }, []);
 
+  const uploadSelectedAsset = async (asset: ImagePicker.ImagePickerAsset) => {
+    const prevPreview = localPreviewUri;
+    try {
+      setUploadError(null);
+      setUploadProgress(0);
+      setLocalPreviewUri(asset.uri);
+      setUploadingImage(true);
+
+      const serverUrl = await uploadImage(asset.uri, {
+        fileName: asset.fileName,
+        mimeType: asset.mimeType,
+        onProgress: (pct) => setUploadProgress(pct),
+      });
+      setImageUrl(serverUrl);
+      setPhotoDirty(true);
+      Alert.alert(
+        "Photo Uploaded",
+        isEditing
+          ? 'Photo uploaded! Tap "Update Product" below to save it.'
+          : 'Photo uploaded! Tap "Publish to Store" below to save this product.'
+      );
+    } catch (e: any) {
+      const message = e?.message || "Could not upload image. Please try again.";
+      setLocalPreviewUri(prevPreview);
+      setUploadError(message);
+      Alert.alert("Image Upload Failed", message);
+    } finally {
+      setUploadingImage(false);
+      setUploadProgress(null);
+    }
+  };
+
   const handlePickImage = async () => {
     try {
-      const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-      if (!perm.granted) {
-        Alert.alert(
-          "Permission Required",
-          "Please grant photo gallery access to upload product pictures."
-        );
-        return;
+      if (Platform.OS !== "android") {
+        const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        if (!perm.granted) {
+          Alert.alert(
+            "Permission Required",
+            "Please grant photo library access to upload product pictures.",
+            perm.canAskAgain
+              ? undefined
+              : [
+                  { text: "Cancel", style: "cancel" },
+                  { text: "Open Settings", onPress: () => Linking.openSettings() },
+                ]
+          );
+          return;
+        }
       }
 
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ["images"],
-        allowsEditing: true,
-        aspect: [1, 1],
-        quality: 0.8,
+        allowsEditing: false,
+        quality: 0.85,
       });
 
       if (result.canceled || !result.assets || result.assets.length === 0) {
         return;
       }
 
-      const localUri = result.assets[0].uri;
-      setUploadingImage(true);
-
-      const serverUrl = await uploadImage(localUri);
-      setImageUrl(serverUrl);
-      Alert.alert("Success", "Product image uploaded successfully!");
+      await uploadSelectedAsset(result.assets[0]);
     } catch (e: any) {
-      Alert.alert("Image Upload Failed", e.message || "Could not upload image.");
-    } finally {
-      setUploadingImage(false);
+      Alert.alert("Image Picker Error", e?.message || "Could not open photo gallery.");
+    }
+  };
+
+  const handleTakePhoto = async () => {
+    try {
+      const perm = await ImagePicker.requestCameraPermissionsAsync();
+      if (!perm.granted) {
+        Alert.alert(
+          "Camera Permission Required",
+          "Please allow camera access to take a product photo.",
+          perm.canAskAgain
+            ? undefined
+            : [
+                { text: "Cancel", style: "cancel" },
+                { text: "Open Settings", onPress: () => Linking.openSettings() },
+              ]
+        );
+        return;
+      }
+
+      const result = await ImagePicker.launchCameraAsync({
+        mediaTypes: ["images"],
+        allowsEditing: false,
+        quality: 0.85,
+      });
+
+      if (result.canceled || !result.assets || result.assets.length === 0) {
+        return;
+      }
+
+      await uploadSelectedAsset(result.assets[0]);
+    } catch (e: any) {
+      Alert.alert("Camera Error", e?.message || "Could not open camera.");
     }
   };
 
@@ -98,14 +170,16 @@ export const OwnerProductFormScreen: React.FC<Props> = ({ navigation, route }) =
       return;
     }
 
-    const payload: ProductInput = {
-      name: name.trim(),
-      description: description.trim() || undefined,
+    const payload: ProductInput = buildProductPayload({
+      name,
+      description,
       price: numPrice,
       stock: numStock,
-      imageUrl: imageUrl.trim() || undefined,
-      categoryId: categoryId || undefined,
-    };
+      unit,
+      imageUrl,
+      categoryId,
+      existingProduct,
+    });
 
     try {
       setSaving(true);
@@ -127,7 +201,7 @@ export const OwnerProductFormScreen: React.FC<Props> = ({ navigation, route }) =
     }
   };
 
-  const previewUri = resolveMediaUrl(imageUrl);
+  const previewUri = localPreviewUri || resolveMediaUrl(imageUrl);
 
   return (
     <KeyboardAvoidingView
@@ -152,7 +226,13 @@ export const OwnerProductFormScreen: React.FC<Props> = ({ navigation, route }) =
           <Text style={styles.sectionLabel}>Product Photo</Text>
           <View style={styles.imagePickerCard}>
             {previewUri ? (
-              <Image source={{ uri: previewUri }} style={styles.previewImage} />
+              <Image
+                source={{ uri: previewUri }}
+                style={styles.previewImage}
+                onError={() => {
+                  if (localPreviewUri) setLocalPreviewUri(null);
+                }}
+              />
             ) : (
               <View style={styles.placeholderBox}>
                 <Text style={styles.placeholderIcon}>📸</Text>
@@ -160,21 +240,91 @@ export const OwnerProductFormScreen: React.FC<Props> = ({ navigation, route }) =
               </View>
             )}
 
-            <Button
-              title={uploadingImage ? "Uploading Photo..." : "📷 Choose from Gallery"}
-              variant="secondary"
-              size="medium"
-              onPress={handlePickImage}
-              isLoading={uploadingImage}
-              style={styles.uploadBtn}
-            />
+            {uploadingImage && (
+              <View style={styles.progressContainer}>
+                <View style={styles.progressTrack}>
+                  <View
+                    style={[
+                      styles.progressFill,
+                      { width: `${uploadProgress !== null ? uploadProgress : 25}%` },
+                    ]}
+                  />
+                </View>
+                <Text style={styles.progressText}>
+                  {uploadProgress !== null
+                    ? `Uploading photo... ${uploadProgress}%`
+                    : "Uploading photo..."}
+                </Text>
+              </View>
+            )}
 
-            {imageUrl ? (
-              <TouchableOpacity onPress={() => setImageUrl("")} style={styles.removeImgBtn}>
+            {uploadError && !uploadingImage ? (
+              <View style={styles.uploadErrorBox}>
+                <Text style={styles.uploadErrorText}>{uploadError}</Text>
+              </View>
+            ) : null}
+
+            {photoDirty && !uploadingImage && (
+              <View style={styles.unsavedPhotoBadge}>
+                <Text style={styles.unsavedPhotoText}>
+                  Photo uploaded — tap {isEditing ? '"Update Product"' : '"Publish to Store"'} below to save
+                </Text>
+              </View>
+            )}
+
+            <View style={styles.uploadBtnRow}>
+              <Button
+                title={
+                  uploadingImage
+                    ? uploadProgress !== null
+                      ? `Uploading ${uploadProgress}%`
+                      : "Uploading..."
+                    : "📷 Gallery"
+                }
+                variant="secondary"
+                size="medium"
+                onPress={handlePickImage}
+                isLoading={uploadingImage}
+                disabled={uploadingImage || saving}
+                style={styles.uploadBtnHalf}
+              />
+              <Button
+                title="📸 Camera"
+                variant="secondary"
+                size="medium"
+                onPress={handleTakePhoto}
+                disabled={uploadingImage || saving}
+                style={styles.uploadBtnHalf}
+              />
+            </View>
+
+            {imageUrl || localPreviewUri ? (
+              <TouchableOpacity
+                onPress={() => {
+                  setImageUrl("");
+                  setLocalPreviewUri(null);
+                  setUploadError(null);
+                  setPhotoDirty(isEditing);
+                }}
+                style={styles.removeImgBtn}
+              >
                 <Text style={styles.removeImgText}>Remove Photo</Text>
               </TouchableOpacity>
             ) : null}
           </View>
+
+          <Input
+            label="Image URL (optional — auto-filled when uploading above)"
+            placeholder="https://... or /uploads/..."
+            value={imageUrl}
+            onChangeText={(text) => {
+              setLocalPreviewUri(null);
+              setUploadError(null);
+              setImageUrl(text);
+              setPhotoDirty(false);
+            }}
+            autoCapitalize="none"
+          />
 
           {/* Form Fields */}
           <Input
@@ -213,9 +363,26 @@ export const OwnerProductFormScreen: React.FC<Props> = ({ navigation, route }) =
             />
           </View>
 
+          <Input
+            label="Unit"
+            placeholder="e.g. pcs, 1 kg, 500 g, packet"
+            value={unit}
+            onChangeText={setUnit}
+          />
+
           {/* Category Selector */}
           <Text style={styles.sectionLabel}>Category / Store Aisle</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryScroll}>
+            <TouchableOpacity
+              style={[styles.categoryChip, categoryId === undefined && styles.categoryChipSelected]}
+              onPress={() => setCategoryId(undefined)}
+            >
+              <Text
+                style={[styles.categoryChipText, categoryId === undefined && styles.categoryChipTextSelected]}
+              >
+                Uncategorized
+              </Text>
+            </TouchableOpacity>
             {categories.map((c) => {
               const isSelected = categoryId === c.id;
 
@@ -223,7 +390,7 @@ export const OwnerProductFormScreen: React.FC<Props> = ({ navigation, route }) =
                 <TouchableOpacity
                   key={c.id}
                   style={[styles.categoryChip, isSelected && styles.categoryChipSelected]}
-                  onPress={() => setCategoryId(c.id)}
+                  onPress={() => setCategoryId(isSelected ? undefined : c.id)}
                 >
                   <Text
                     style={[styles.categoryChipText, isSelected && styles.categoryChipTextSelected]}
@@ -239,6 +406,7 @@ export const OwnerProductFormScreen: React.FC<Props> = ({ navigation, route }) =
             title={saving ? "Saving Product..." : isEditing ? "Update Product" : "Publish to Store"}
             onPress={handleSave}
             isLoading={saving}
+            disabled={uploadingImage || saving}
             size="large"
             style={styles.saveBtn}
           />
@@ -298,11 +466,70 @@ const styles = StyleSheet.create({
     color: "#94A3B8",
     fontWeight: "600",
   },
-  uploadBtn: {
-    minWidth: 200,
+  unsavedPhotoBadge: {
+    backgroundColor: "#FEF3C7",
+    borderColor: "#F59E0B",
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    marginBottom: 10,
+  },
+  unsavedPhotoText: {
+    color: "#92400E",
+    fontSize: 12,
+    fontWeight: "700",
+    textAlign: "center",
+  },
+  progressContainer: {
+    width: "100%",
+    marginBottom: 10,
+    alignItems: "center",
+  },
+  progressTrack: {
+    width: "100%",
+    height: 8,
+    backgroundColor: "#E2E8F0",
+    borderRadius: 999,
+    overflow: "hidden",
+    marginBottom: 6,
+  },
+  progressFill: {
+    height: "100%",
+    backgroundColor: "#1769E0",
+    borderRadius: 999,
+  },
+  progressText: {
+    fontSize: 12,
+    fontWeight: "700",
+    color: "#1769E0",
+  },
+  uploadErrorBox: {
+    width: "100%",
+    backgroundColor: "#FEF2F2",
+    borderColor: "#FCA5A5",
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    marginBottom: 10,
+  },
+  uploadErrorText: {
+    color: "#991B1B",
+    fontSize: 12,
+    fontWeight: "600",
+    textAlign: "center",
+  },
+  uploadBtnRow: {
+    flexDirection: "row",
+    gap: 10,
+    width: "100%",
+  },
+  uploadBtnHalf: {
+    flex: 1,
   },
   removeImgBtn: {
-    marginTop: 8,
+    marginTop: 10,
   },
   removeImgText: {
     color: "#DC2626",

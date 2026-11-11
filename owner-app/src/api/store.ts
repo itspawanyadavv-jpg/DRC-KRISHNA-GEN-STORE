@@ -44,7 +44,7 @@ export const authApi = {
 export const getDashboard = () => apiRequest<Dashboard>("/api/admin/dashboard");
 
 export function getProducts(
-  filters: { q?: string; categoryId?: number; page?: number } = {},
+  filters: { q?: string; categoryId?: number; page?: number; sort?: "name" | "newest" } = {},
 ) {
   const parameters = new URLSearchParams({
     page: String(filters.page ?? 0),
@@ -53,6 +53,7 @@ export function getProducts(
   if (filters.q?.trim()) parameters.set("q", filters.q.trim());
   if (filters.categoryId)
     parameters.set("categoryId", String(filters.categoryId));
+  if (filters.sort) parameters.set("sort", filters.sort);
   return apiRequest<PageResponse<Product>>(`/api/products?${parameters}`);
 }
 
@@ -136,7 +137,7 @@ export function getInventoryProducts(
   if (filters.categoryId) parameters.set("categoryId", String(filters.categoryId));
   if (filters.status) parameters.set("status", filters.status);
   if (filters.sortBy) parameters.set("sortBy", filters.sortBy);
-  return apiRequest<PageResponse<ProductInventory>>(`/api/admin/inventory?${parameters}`);
+  return apiRequest<PageResponse<ProductInventory>>(`/api/admin/inventory/products?${parameters}`);
 }
 
 export const getLowStockProducts = () =>

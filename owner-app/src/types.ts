@@ -122,19 +122,37 @@ export interface InventoryMovement {
 
 export interface DailySalesMetric {
   date: string;
-  unitsSold: number;
   revenue: number;
+  orderCount: number;
+}
+
+export interface ProductVelocityItem {
+  productId: number;
+  productName: string;
+  unitsSold: number;
+  avgDailySales: number;
+  currentStock: number;
+}
+
+export interface StockoutRiskItem {
+  productId: number;
+  productName: string;
+  currentStock: number;
+  avgDailySales: number;
+  estimatedDaysRemaining: number;
+  suggestedReorder: number;
 }
 
 export interface InventoryAnalytics {
-  dailySales: number;
-  weeklySales: number;
-  monthlySales: number;
-  averageDailySales: number;
-  fastMovingProducts: ProductInventory[];
-  slowMovingProducts: ProductInventory[];
-  deadStockProducts: ProductInventory[];
-  recentSalesTrends: DailySalesMetric[];
+  last30DaysRevenue: number;
+  last7DaysRevenue: number;
+  todayRevenue: number;
+  averageDailyStoreRevenue: number;
+  salesTrends: DailySalesMetric[];
+  fastMovingProducts: ProductVelocityItem[];
+  slowMovingProducts: ProductVelocityItem[];
+  deadStockProducts: ProductVelocityItem[];
+  stockoutRiskProducts: StockoutRiskItem[];
 }
 
 export interface PageResponse<T> {

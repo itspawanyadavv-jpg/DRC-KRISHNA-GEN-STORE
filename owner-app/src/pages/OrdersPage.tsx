@@ -18,6 +18,7 @@ export function OrdersPage() {
   const orders = useQuery({
     queryKey: ["admin-orders", view, status],
     queryFn: () => view === "refunds" ? getRefundPendingOrders() : getOrders(status),
+    refetchInterval: 8000,
   });
   const update = useMutation({
     mutationFn: ({ id, next }: { id: number; next: OrderStatus }) => updateOrderStatus(id, next),

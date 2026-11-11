@@ -19,7 +19,7 @@ describe("apiRequest", () => {
 
   it("attaches the owner bearer token and serializes JSON requests", async () => {
     const token = makeToken();
-    saveSession({ token, name: "Store Owner", email: "mayank@gmail.com", role: "ADMIN" });
+    saveSession({ token, name: "Store Owner", email: "itspawanyadavv@gmail.com", role: "ADMIN" });
     vi.mocked(fetch).mockResolvedValue(
       new Response(JSON.stringify({ ok: true }), {
         status: 200,
@@ -57,7 +57,7 @@ describe("apiRequest", () => {
   });
 
   it("notifies authentication when a protected request returns 401", async () => {
-    saveSession({ token: makeToken(), name: "Store Owner", email: "mayank@gmail.com", role: "ADMIN" });
+    saveSession({ token: makeToken(), name: "Store Owner", email: "itspawanyadavv@gmail.com", role: "ADMIN" });
     const onUnauthorized = vi.fn();
     setUnauthorizedHandler(onUnauthorized);
     vi.mocked(fetch).mockResolvedValue(

@@ -27,7 +27,7 @@ public class InventoryController {
         return inventory.getSummary();
     }
 
-    @GetMapping("/products")
+    @GetMapping({"", "/products"})
     public Page<ProductInventoryResponse> searchInventory(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) StockStatus status,

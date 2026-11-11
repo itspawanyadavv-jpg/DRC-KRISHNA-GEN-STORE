@@ -26,7 +26,9 @@ playwright-report/
 test-results/
 *.log
 
-# Media uploads
+# Media uploads & release binaries
 uploads/
+*.apk
+*.tar.gz
 
 

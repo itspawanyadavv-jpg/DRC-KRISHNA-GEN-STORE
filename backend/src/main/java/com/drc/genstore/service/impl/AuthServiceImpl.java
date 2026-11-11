@@ -1,6 +1,7 @@
 package com.drc.genstore.service.impl;
 
 import com.drc.genstore.dto.auth.AuthResponse;
+import com.drc.genstore.dto.auth.GoogleAuthRequest;
 import com.drc.genstore.dto.auth.LoginRequest;
 import com.drc.genstore.dto.auth.RegisterRequest;
 import com.drc.genstore.dto.auth.ChangePasswordRequest;
@@ -10,7 +11,11 @@ import com.drc.genstore.exception.ApiException;
 import com.drc.genstore.repository.UserRepository;
 import com.drc.genstore.security.JwtService;
 import com.drc.genstore.service.AuthService;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -21,7 +26,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.util.UriComponentsBuilder;
 import java.time.LocalDateTime;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -116,5 +124,79 @@ public class AuthServiceImpl implements AuthService {
         }
         User u = users.findByEmail(email).orElseThrow();
         return new AuthResponse(jwt.generateToken(email), u.getName(), email, u.getRole().name());
+    }
+
+    private record GoogleUserInfo(String email, boolean emailVerified, String name) {}
+
+    @Override
+    public AuthResponse loginWithGoogle(GoogleAuthRequest r) {
+        if (r == null || !r.hasToken()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Google token is required");
+        }
+
+        GoogleUserInfo userInfo = verifyGoogleToken(r);
+        if (userInfo == null || userInfo.email() == null || userInfo.email().isBlank()) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid or expired Google token");
+        }
+
+        if (!userInfo.emailVerified()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Google email is not verified");
+        }
+
+        String email = userInfo.email().trim().toLowerCase();
+        User u = users.findByEmail(email).orElseGet(() -> {
+            User newUser = new User();
+            String name = (userInfo.name() != null && !userInfo.name().isBlank())
+                    ? userInfo.name().trim()
+                    : email.substring(0, email.indexOf('@'));
+            newUser.setName(name);
+            newUser.setEmail(email);
+            newUser.setPassword(encoder.encode(UUID.randomUUID().toString()));
+            newUser.setRole(Role.CUSTOMER);
+            return users.save(newUser);
+        });
+
+        return new AuthResponse(jwt.generateToken(email), u.getName(), email, u.getRole().name());
+    }
+
+    private GoogleUserInfo verifyGoogleToken(GoogleAuthRequest r) {
+        RestTemplate restTemplate = new RestTemplate();
+        try {
+            if (r.idToken() != null && !r.idToken().isBlank()) {
+                String url = UriComponentsBuilder.fromHttpUrl("https://oauth2.googleapis.com/tokeninfo")
+                        .queryParam("id_token", r.idToken())
+                        .toUriString();
+                Map<String, Object> resp = restTemplate.getForObject(url, Map.class);
+                if (resp != null && resp.containsKey("email")) {
+                    String email = (String) resp.get("email");
+                    Object verifiedObj = resp.get("email_verified");
+                    boolean verified = "true".equalsIgnoreCase(String.valueOf(verifiedObj)) || Boolean.TRUE.equals(verifiedObj);
+                    String name = (String) resp.get("name");
+                    return new GoogleUserInfo(email, verified, name);
+                }
+            } else if (r.accessToken() != null && !r.accessToken().isBlank()) {
+                HttpHeaders headers = new HttpHeaders();
+                headers.setBearerAuth(r.accessToken());
+                HttpEntity<Void> entity = new HttpEntity<>(headers);
+                ResponseEntity<Map> resp = restTemplate.exchange(
+                        "https://www.googleapis.com/oauth2/v3/userinfo",
+                        HttpMethod.GET,
+                        entity,
+                        Map.class
+                );
+                if (resp.getBody() != null && resp.getBody().containsKey("email")) {
+                    Map<String, Object> body = resp.getBody();
+                    String email = (String) body.get("email");
+                    Object verifiedObj = body.get("email_verified");
+                    boolean verified = "true".equalsIgnoreCase(String.valueOf(verifiedObj)) || Boolean.TRUE.equals(verifiedObj);
+                    String name = (String) body.get("name");
+                    return new GoogleUserInfo(email, verified, name);
+                }
+            }
+        } catch (Exception e) {
+            log.warn("Failed to verify Google token: {}", e.getMessage());
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Failed to verify Google token: " + e.getMessage());
+        }
+        return null;
     }
 }

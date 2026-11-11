@@ -30,7 +30,7 @@ export const inventoryApi = {
     if (params.categoryId) query.set("categoryId", String(params.categoryId));
     if (params.status) query.set("status", params.status);
     if (params.sortBy) query.set("sortBy", params.sortBy);
-    return apiRequest<PageResponse<ProductInventory>>(`/api/admin/inventory?${query.toString()}`);
+    return apiRequest<PageResponse<ProductInventory>>(`/api/admin/inventory/products?${query.toString()}`);
   },
 
   getLowStockProducts: () =>

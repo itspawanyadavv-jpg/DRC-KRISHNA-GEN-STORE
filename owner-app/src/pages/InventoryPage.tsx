@@ -43,7 +43,7 @@ export function InventoryPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<number | undefined>();
   const [statusFilter, setStatusFilter] = useState<StockStatus | undefined>();
-  const [sortBy, setSortBy] = useState<string>("name");
+  const [sortBy, setSortBy] = useState<string>("name_asc");
   const [page, setPage] = useState(0);
 
   // Active view tab: "inventory" | "analytics"
@@ -346,10 +346,10 @@ export function InventoryPage() {
                   setPage(0);
                 }}
               >
-                <option value="name">Sort: Product Name</option>
+                <option value="name_asc">Sort: Product Name</option>
                 <option value="stock_asc">Sort: Stock (Lowest First)</option>
                 <option value="stock_desc">Sort: Stock (Highest First)</option>
-                <option value="sales_velocity">Sort: Sales Velocity</option>
+                <option value="restocked_desc">Sort: Recently Restocked</option>
               </select>
             </div>
           </div>
@@ -512,29 +512,29 @@ export function InventoryPage() {
                 <article className="metric-card metric-card--blue">
                   <span><TrendingUp /></span>
                   <div>
-                    <strong>{analyticsQuery.data.dailySales}</strong>
-                    <p>Units Sold Today</p>
+                    <strong>{formatMoney(analyticsQuery.data.todayRevenue)}</strong>
+                    <p>Today's Revenue</p>
                   </div>
                 </article>
                 <article className="metric-card metric-card--green">
                   <span><TrendingUp /></span>
                   <div>
-                    <strong>{analyticsQuery.data.weeklySales}</strong>
-                    <p>Units Sold (7 Days)</p>
+                    <strong>{formatMoney(analyticsQuery.data.last7DaysRevenue)}</strong>
+                    <p>Revenue (7 Days)</p>
                   </div>
                 </article>
                 <article className="metric-card metric-card--violet">
                   <span><TrendingUp /></span>
                   <div>
-                    <strong>{analyticsQuery.data.monthlySales}</strong>
-                    <p>Units Sold (30 Days)</p>
+                    <strong>{formatMoney(analyticsQuery.data.last30DaysRevenue)}</strong>
+                    <p>Revenue (30 Days)</p>
                   </div>
                 </article>
                 <article className="metric-card metric-card--amber">
                   <span><TrendingDown /></span>
                   <div>
-                    <strong>{analyticsQuery.data.averageDailySales}</strong>
-                    <p>Avg Units / Day</p>
+                    <strong>{formatMoney(analyticsQuery.data.averageDailyStoreRevenue)}</strong>
+                    <p>Avg Daily Revenue</p>
                   </div>
                 </article>
               </div>
@@ -544,7 +544,7 @@ export function InventoryPage() {
                   <div className="panel-heading">
                     <div>
                       <span className="eyebrow">High Velocity</span>
-                      <h2>Fast-Moving Products (Top 5)</h2>
+                      <h2>Fast-Moving Products</h2>
                     </div>
                   </div>
                   {analyticsQuery.data.fastMovingProducts.length === 0 ? (
@@ -564,16 +564,13 @@ export function InventoryPage() {
                           }}
                         >
                           <div>
-                            <strong>{p.name}</strong>
+                            <strong>{p.productName}</strong>
                             <div style={{ fontSize: "0.85rem", color: "var(--muted)" }}>
-                              Stock: {p.currentStock} {p.unit} · {renderStatusBadge(p.stockStatus)}
+                              Stock: {p.currentStock} · Sold (30d): {p.unitsSold}
                             </div>
                           </div>
                           <div style={{ textAlign: "right" }}>
-                            <strong style={{ color: "var(--leaf)" }}>{p.averageDailySales} units/day</strong>
-                            <div style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
-                              ~{p.estimatedDaysUntilStockout} days left
-                            </div>
+                            <strong style={{ color: "var(--leaf)" }}>{p.avgDailySales} units/day</strong>
                           </div>
                         </div>
                       ))}
@@ -605,9 +602,9 @@ export function InventoryPage() {
                           }}
                         >
                           <div>
-                            <strong>{p.name}</strong>
+                            <strong>{p.productName}</strong>
                             <div style={{ fontSize: "0.85rem", color: "var(--muted)" }}>
-                              Stock: {p.currentStock} {p.unit}
+                              Stock: {p.currentStock}
                             </div>
                           </div>
                           <button
@@ -615,7 +612,7 @@ export function InventoryPage() {
                             className="button button--secondary button--small"
                             onClick={() => {
                               setActiveTab("inventory");
-                              setSearchTerm(p.name);
+                              setSearchTerm(p.productName);
                             }}
                           >
                             Inspect

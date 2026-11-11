@@ -19,14 +19,15 @@ public class DataInitializer {
                                   @Value("${admin.email}") String email,
                                   @Value("${admin.password}") String password) {
         return args -> {
-            if (!users.existsByEmail(email)) {
-                User admin = new User();
-                admin.setName(name);
-                admin.setEmail(email);
-                admin.setPassword(encoder.encode(password));
-                admin.setRole(Role.ADMIN);
-                users.save(admin);
+            if (email == null || email.isBlank() || password == null || password.isBlank()) {
+                return;
             }
+            User admin = users.findByEmail(email).orElseGet(User::new);
+            admin.setName(name);
+            admin.setEmail(email);
+            admin.setPassword(encoder.encode(password));
+            admin.setRole(Role.ADMIN);
+            users.save(admin);
         };
     }
 }
