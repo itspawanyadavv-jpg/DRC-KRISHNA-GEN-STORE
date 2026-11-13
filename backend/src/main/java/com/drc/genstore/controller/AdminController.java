@@ -36,7 +36,7 @@ public class AdminController {
         return dashboard.getDashboard();
     }
 
-    // GET /api/admin/orders?status=PLACED  -> new orders waiting for you
+    // GET /api/admin/orders?status=PLACED -> Filter orders by fulfillment status
     @GetMapping("/orders")
     public List<OrderResponse> allOrders(@RequestParam(required = false) OrderStatus status) {
         return orders.allOrders(status);
@@ -47,7 +47,7 @@ public class AdminController {
         return orders.adminOrder(id);
     }
 
-    // Cancelled orders that were paid online and still need a refund
+    // Cancelled orders paid online requiring payment gateway refund processing
     @GetMapping("/orders/refund-pending")
     public List<OrderResponse> refundPending() { return orders.refundPendingOrders(); }
 
@@ -56,11 +56,11 @@ public class AdminController {
         return orders.updateStatus(id, r.status());
     }
 
-    // COD: call after you collect the cash
+    // Cash on Delivery: confirm order payment upon physical cash receipt
     @PostMapping("/orders/{id}/paid")
     public OrderResponse markPaid(@PathVariable Long id) { return payments.markCodPaid(id); }
 
-    // Online: call after you refund (payment must be REFUND_PENDING) in the Razorpay dashboard
+    // Online payment: mark order refunded after confirming refund in payment gateway dashboard
     @PostMapping("/orders/{id}/refunded")
     public OrderResponse markRefunded(@PathVariable Long id) { return payments.markRefunded(id); }
 

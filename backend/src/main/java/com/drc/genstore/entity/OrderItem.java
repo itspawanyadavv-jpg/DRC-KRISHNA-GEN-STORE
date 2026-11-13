@@ -17,7 +17,7 @@ public class OrderItem {
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Product product;
 
-    // Snapshot at purchase time, so later price changes don't affect old orders
+    // Historical price snapshot: protects past orders from future catalog pricing updates
     private String productName;
     @Column(precision = 10, scale = 2)
     private BigDecimal price;

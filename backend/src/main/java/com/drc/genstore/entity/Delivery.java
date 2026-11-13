@@ -19,7 +19,7 @@ public class Delivery {
     @Enumerated(EnumType.STRING)
     private DeliveryStatus status = DeliveryStatus.PENDING;
 
-    private String deliveryPerson; // you for now; later a rider's name
+    private String deliveryPerson; // Assigned delivery personnel or partner name
 
     @Column(length = 500)
     private String notes;

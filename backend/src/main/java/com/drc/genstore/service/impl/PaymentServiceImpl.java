@@ -192,7 +192,7 @@ public class PaymentServiceImpl implements PaymentService {
         });
     }
 
-    // ---------------- Manual updates by you (admin) ----------------
+    // ---------------- Administrative Payment State Updates ----------------
 
     @Override
     @Transactional
@@ -209,7 +209,7 @@ public class PaymentServiceImpl implements PaymentService {
         return OrderResponse.from(o);
     }
 
-    /** Use after you refund the customer from the Razorpay dashboard. Only REFUND_PENDING can become REFUNDED. */
+    /** Confirms refund completion for orders in REFUND_PENDING status. */
     @Override
     @Transactional
     public OrderResponse markRefunded(Long orderId) {

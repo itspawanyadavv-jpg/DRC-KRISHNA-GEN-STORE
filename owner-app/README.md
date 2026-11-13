@@ -1,6 +1,6 @@
 # Owner web portal
 
-The owner application is now a browser-only Vite, React, and TypeScript administration portal. The previous Expo source is preserved at `../owner-app-expo-backup/`.
+The owner application is a responsive Vite, React 19, and TypeScript administration portal for store operations and fulfillment.
 
 ## Features
 

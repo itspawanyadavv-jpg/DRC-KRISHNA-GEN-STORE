@@ -191,7 +191,7 @@ public class OrderServiceImpl implements OrderService {
         return OrderResponse.from(o);
     }
 
-    /** Customers can cancel before you accept the order. */
+    /** Customers can cancel an order while it remains in PLACED status prior to preparation. */
     @Override
     @Transactional
     public OrderResponse cancelMyOrder(User user, Long id) {
@@ -250,7 +250,7 @@ public class OrderServiceImpl implements OrderService {
             if (from < 0 || FLOW.indexOf(newStatus) != from + 1) {
                 throw ApiException.badRequest("Cannot change status from " + current + " to " + newStatus);
             }
-            // An unpaid online order is PLACED too, so make sure you don't prepare it before it is paid.
+            // Guard: Online orders must confirm payment (PAID) before progression past PLACED status
             if (o.getPaymentMethod() == PaymentMethod.ONLINE && o.getPaymentStatus() != PaymentStatus.PAID) {
                 throw ApiException.badRequest("Online payment has not been received for this order yet");
             }
@@ -290,7 +290,7 @@ public class OrderServiceImpl implements OrderService {
                 && o.getPaymentMethod() == PaymentMethod.ONLINE
                 && o.getPaymentStatus() == PaymentStatus.PENDING
                 && o.getCreatedAt().isBefore(cutoff);
-        if (!stillExpiredAndUnpaid) return false; // paid or changed while we were waiting for the lock
+        if (!stillExpiredAndUnpaid) return false; // Double-checked lock: order state transitioned during lock acquisition
         cancel(o);
         return true;
     }

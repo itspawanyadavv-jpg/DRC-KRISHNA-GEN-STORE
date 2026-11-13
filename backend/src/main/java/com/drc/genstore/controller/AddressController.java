@@ -46,7 +46,7 @@ public class AddressController {
         service.delete(user, id);
     }
 
-    // GET /api/addresses/check?lat=28.61&lng=77.20  -> do we deliver here? (public)
+    // GET /api/addresses/check?lat=28.61&lng=77.20 -> verifies location deliverability against store radius
     @GetMapping("/check")
     public Map<String, Object> check(@RequestParam double lat, @RequestParam double lng) {
         double km = service.distanceFromStoreKm(lat, lng);

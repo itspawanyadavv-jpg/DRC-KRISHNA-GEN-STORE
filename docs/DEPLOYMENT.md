@@ -118,7 +118,7 @@ npm ci
 npm run dev
 ```
 
-Use the seeded administrator credentials from `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Browser push is not included because the backend currently supports Expo push tokens rather than Web Push subscriptions; the archived Expo source is retained in `owner-app-expo-backup/` for reference.
+Use the configured administrator credentials from `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Browser push is not included because the backend notification integration uses Expo push tokens for the Android mobile application.
 
 ## 7. Production checklist
 

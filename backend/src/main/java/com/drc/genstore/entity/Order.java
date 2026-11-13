@@ -23,7 +23,7 @@ public class Order {
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> items = new ArrayList<>();
 
-    // Address is copied here so later edits to the saved address don't change old orders
+    // Denormalized address snapshot: prevents subsequent address modifications from altering historical orders
     private String customerName;
     private String customerPhone;
     @Column(length = 500)

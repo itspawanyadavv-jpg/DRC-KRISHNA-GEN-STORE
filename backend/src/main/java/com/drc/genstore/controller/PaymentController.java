@@ -20,19 +20,19 @@ public class PaymentController {
         this.service = service;
     }
 
-    // 1. After placing an ONLINE order, the frontend calls this and opens Razorpay checkout
+    // 1. Initiates Razorpay payment order creation for an online checkout
     @PostMapping("/create/{orderId}")
     public PaymentResponse create(@AuthenticationPrincipal User user, @PathVariable Long orderId) {
         return service.createRazorpayOrder(user, orderId);
     }
 
-    // 2. After the customer pays, the frontend sends Razorpay's result here
+    // 2. Verifies client-submitted Razorpay signature and finalizes payment
     @PostMapping("/verify")
     public OrderResponse verify(@AuthenticationPrincipal User user, @Valid @RequestBody VerifyPaymentRequest r) {
         return service.verifyPayment(user, r);
     }
 
-    // 3. Razorpay calls this itself (public, protected by signature). Needs the raw body.
+    // 3. Webhook endpoint for asynchronous payment reconciliation, authenticated via HMAC-SHA256 signature
     @PostMapping("/webhook")
     public ResponseEntity<Void> webhook(@RequestBody String body,
                                         @RequestHeader(value = "X-Razorpay-Signature", required = false) String signature) {
