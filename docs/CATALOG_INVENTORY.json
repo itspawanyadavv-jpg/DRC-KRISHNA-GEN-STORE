@@ -1,0 +1,3892 @@
+[
+  {
+    "index": 1,
+    "name": "Kissan 100% Real Mixed Fruit Jam",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 85.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_001.jpg",
+    "categoryId": 4,
+    "unit": "pack"
+  },
+  {
+    "index": 2,
+    "name": "Ghanshyam Kari Patta Boondi Namkeen 200g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_002.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 3,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_003.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 4,
+    "name": "DRC Store - Ost10 T11 Ost10 T11",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_004.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 5,
+    "name": "Dove Intense Repair Hair Conditioner",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_005.jpg",
+    "categoryId": 7,
+    "unit": "bottle"
+  },
+  {
+    "index": 6,
+    "name": "Herbal Nourishing Hair Care",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_006.jpg",
+    "categoryId": 7,
+    "unit": "bottle"
+  },
+  {
+    "index": 7,
+    "name": "DRC Krishna Daily Essential #007",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_007.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 8,
+    "name": "Herbal Nourishing Hair Care",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_008.jpg",
+    "categoryId": 7,
+    "unit": "bottle"
+  },
+  {
+    "index": 9,
+    "name": "Neha Herbal Henna Hair Color (Natural Brown)",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_009.jpg",
+    "categoryId": 7,
+    "unit": "pack"
+  },
+  {
+    "index": 10,
+    "name": "DRC Store - Selma Herbal Hair Coo",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_010.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 11,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_011.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 12,
+    "name": "DRC Krishna Daily Essential #012",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_012.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 13,
+    "name": "DRC Store - Kichnattt Nurnt Ooa 004",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_013.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 14,
+    "name": "Pure Black Pepper Powder (Kali Mirch) 100g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 110.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_014.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 15,
+    "name": "Everest Chhole Masala 100g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 78.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_015.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 16,
+    "name": "Everest Pav Bhaji Masala 100g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 78.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_016.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 17,
+    "name": "Everest Super Garam Masala 100g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 92.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_017.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 18,
+    "name": "Everest Shahi Paneer Masala 100g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 75.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_018.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 19,
+    "name": "Everest Chicken Masala 100g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 85.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_019.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 20,
+    "name": "Everest Matar Paneer Masala 100g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 72.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_020.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 21,
+    "name": "DRC Store - Since 1992 Gold Dhania",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_021.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 22,
+    "name": "DRC Store - Balanced Tata Vacuume Vaporated",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_022.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 23,
+    "name": "DRC Store - 9Ra Saft",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_023.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 24,
+    "name": "Everest Kashmirilal Red Chilli Powder 100g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 68.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_024.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 25,
+    "name": "DRC Store - Kie 1992 Guclvga",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_025.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 26,
+    "name": "DRC Store - Get Real Taste Qua",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_026.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 27,
+    "name": "Crispy Masala Potato Chips 50g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 20.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_027.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 28,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_028.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 29,
+    "name": "DRC Krishna Daily Essential #029",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_029.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 30,
+    "name": "DRC Store - Gold Polqder",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_030.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 31,
+    "name": "DRC Store - Kik Since 1992 Red",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_031.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 32,
+    "name": "DRC Krishna Daily Essential #032",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_032.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 33,
+    "name": "DRC Store - Ponte Breakf Iron Prote",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_033.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 34,
+    "name": "Premium Strong Assam Tea 250g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 140.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_034.jpg",
+    "categoryId": 6,
+    "unit": "pack"
+  },
+  {
+    "index": 35,
+    "name": "DRC Store - Pearfas Vaida",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_035.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 36,
+    "name": "Cadbury Bournvita 2X Strength Pro-Health Drink 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 245.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_036.jpg",
+    "categoryId": 6,
+    "unit": "box"
+  },
+  {
+    "index": 37,
+    "name": "DRC Store - Long Sxlonc Longlastinc",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_037.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 38,
+    "name": "Cadbury Bournvita 2X Strength Pro-Health Drink 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 245.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_038.jpg",
+    "categoryId": 6,
+    "unit": "box"
+  },
+  {
+    "index": 39,
+    "name": "Whole Indian Cloves (Laung) 50g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_039.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 40,
+    "name": "DRC Store - Imajei Represehlat Ince 1992",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_040.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 41,
+    "name": "DRC Krishna Daily Essential #041",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_041.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 42,
+    "name": "DRC Krishna Daily Essential #042",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_042.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 43,
+    "name": "DRC Krishna Daily Essential #043",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_043.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 44,
+    "name": "DRC Krishna Daily Essential #044",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_044.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 45,
+    "name": "DRC Krishna Daily Essential #045",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_045.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 46,
+    "name": "DRC Krishna Daily Essential #046",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_046.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 47,
+    "name": "DRC Krishna Daily Essential #047",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_047.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 48,
+    "name": "DRC Krishna Daily Essential #048",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_048.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 49,
+    "name": "DRC Krishna Daily Essential #049",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_049.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 50,
+    "name": "DRC Krishna Daily Essential #050",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_050.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 51,
+    "name": "Daily Nutrition & Energy Drink",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 160.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_051.jpg",
+    "categoryId": 6,
+    "unit": "pack"
+  },
+  {
+    "index": 52,
+    "name": "DRC Store - Snov Insects Moths Tso",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_052.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 53,
+    "name": "Everest Kashmirilal Red Chilli Powder 100g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 68.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_053.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 54,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_054.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 55,
+    "name": "DRC Krishna Daily Essential #055",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_055.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 56,
+    "name": "DRC Krishna Daily Essential #056",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_056.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 57,
+    "name": "Cadbury Bournvita 2X Strength Pro-Health Drink 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 245.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_057.jpg",
+    "categoryId": 6,
+    "unit": "box"
+  },
+  {
+    "index": 58,
+    "name": "DRC Krishna Daily Essential #058",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_058.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 59,
+    "name": "DRC Krishna Daily Essential #059",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_059.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 60,
+    "name": "Scotch-Brite Superior Scrub Pad",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 20.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_060.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 61,
+    "name": "DRC Store - Poha Inota",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_061.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 62,
+    "name": "DRC Store - Farmer Since 1934 Mesh",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_062.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 63,
+    "name": "DRC Krishna Daily Essential #063",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_063.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 64,
+    "name": "DRC Store - Ack Ounior Tomato Ketchup",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_064.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 65,
+    "name": "DRC Store - Adhurirna Akers Riy Oadburi",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_065.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 66,
+    "name": "DRC Store - Adhurima Urima Bakers Madhurimabakers",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_066.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 67,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_067.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 68,
+    "name": "DRC Fresh Crispy Evening Namkeen",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_068.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 69,
+    "name": "DRC Fresh Crispy Evening Namkeen",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_069.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 70,
+    "name": "Crunchy Bakery Tea Biscuits",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 30.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_070.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 71,
+    "name": "DRC Krishna Daily Essential #071",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_071.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 72,
+    "name": "DRC Krishna Daily Essential #072",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_072.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 73,
+    "name": "Crunchy Bakery Tea Biscuits",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 30.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_073.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 74,
+    "name": "Crunchy Bakery Tea Biscuits",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 30.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_074.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 75,
+    "name": "Crunchy Bakery Tea Biscuits",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 30.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_075.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 76,
+    "name": "Crunchy Bakery Tea Biscuits",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 30.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_076.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 77,
+    "name": "Crunchy Bakery Tea Biscuits",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 30.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_077.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 78,
+    "name": "DRC Krishna Daily Essential #078",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_078.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 79,
+    "name": "Crunchy Bakery Tea Biscuits",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 30.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_079.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 80,
+    "name": "DRC Krishna Daily Essential #080",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_080.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 81,
+    "name": "DRC Krishna Daily Essential #081",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_081.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 82,
+    "name": "Everest Chhole Masala 100g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 78.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_082.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 83,
+    "name": "DRC Store - Hs3U Nano Saq Pow",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_083.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 84,
+    "name": "DRC Store - Dried Fenugreek Leaves Nnsuenl",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_084.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 85,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_085.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 86,
+    "name": "DRC Store - Mares Dishes Colourful Delicious",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_086.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 87,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_087.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 88,
+    "name": "DRC Krishna Daily Essential #088",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_088.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 89,
+    "name": "DRC Krishna Daily Essential #089",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_089.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 90,
+    "name": "Unpolished Native Dal 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 75.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_090.jpg",
+    "categoryId": 1,
+    "unit": "pack"
+  },
+  {
+    "index": 91,
+    "name": "DRC Krishna Daily Essential #091",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_091.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 92,
+    "name": "DRC Krishna Daily Essential #092",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_092.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 93,
+    "name": "DRC Krishna Daily Essential #093",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_093.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 94,
+    "name": "DRC Krishna Daily Essential #094",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_094.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 95,
+    "name": "DRC Krishna Daily Essential #095",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_095.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 96,
+    "name": "DRC Krishna Daily Essential #096",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_096.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 97,
+    "name": "DRC Krishna Daily Essential #097",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_097.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 98,
+    "name": "DRC Krishna Daily Essential #098",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_098.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 99,
+    "name": "DRC Krishna Daily Essential #099",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_099.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 100,
+    "name": "DRC Store - Efir Parle Parle Gluco",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_100.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 101,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_101.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 102,
+    "name": "DRC Krishna Daily Essential #102",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_102.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 103,
+    "name": "DRC Krishna Daily Essential #103",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_103.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 104,
+    "name": "DRC Krishna Daily Essential #104",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_104.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 105,
+    "name": "DRC Krishna Daily Essential #105",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_105.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 106,
+    "name": "DRC Krishna Daily Essential #106",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_106.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 107,
+    "name": "DRC Krishna Daily Essential #107",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_107.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 108,
+    "name": "DRC Krishna Daily Essential #108",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_108.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 109,
+    "name": "DRC Krishna Daily Essential #109",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_109.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 110,
+    "name": "DRC Store - Creative Visuhtion",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_110.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 111,
+    "name": "DRC Krishna Daily Essential #111",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_111.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 112,
+    "name": "DRC Store - Didvvv Vvow Pojun",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_112.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 113,
+    "name": "DRC Store - 000B Axa Vinnv11U8 3Nsnn0S18",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_113.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 114,
+    "name": "DRC Krishna Daily Essential #114",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_114.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 115,
+    "name": "DRC Store - Vinnv11B8 Link Noldwl Uoo",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_115.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 116,
+    "name": "Crunchy Bakery Tea Biscuits",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 30.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_116.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 117,
+    "name": "DRC Krishna Daily Essential #117",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_117.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 118,
+    "name": "DRC Store - Edark Bourbon Ith Classic",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_118.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 119,
+    "name": "DRC Store - 1H9Bm Auca Oomp",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_119.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 120,
+    "name": "DRC Krishna Daily Essential #120",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_120.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 121,
+    "name": "DRC Store - Sup Vinnvxlu8 Sle Mlolotljoy",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_121.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 122,
+    "name": "DRC Krishna Daily Essential #122",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_122.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 123,
+    "name": "DRC Krishna Daily Essential #123",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_123.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 124,
+    "name": "DRC Krishna Daily Essential #124",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_124.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 125,
+    "name": "High Action Laundry Detergent Wash 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_125.jpg",
+    "categoryId": 8,
+    "unit": "pack"
+  },
+  {
+    "index": 126,
+    "name": "DRC Krishna Daily Essential #126",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_126.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 127,
+    "name": "DRC Krishna Daily Essential #127",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_127.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 128,
+    "name": "DRC Krishna Daily Essential #128",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_128.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 129,
+    "name": "DRC Krishna Daily Essential #129",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_129.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 130,
+    "name": "Premium Strong Assam Tea 250g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 140.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_130.jpg",
+    "categoryId": 6,
+    "unit": "pack"
+  },
+  {
+    "index": 131,
+    "name": "DRC Krishna Daily Essential #131",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_131.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 132,
+    "name": "DRC Krishna Daily Essential #132",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_132.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 133,
+    "name": "Herbal Nourishing Hair Care",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_133.jpg",
+    "categoryId": 7,
+    "unit": "bottle"
+  },
+  {
+    "index": 134,
+    "name": "DRC Krishna Daily Essential #134",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_134.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 135,
+    "name": "DRC Krishna Daily Essential #135",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_135.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 136,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_136.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 137,
+    "name": "DRC Krishna Daily Essential #137",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_137.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 138,
+    "name": "DRC Store - Patanjal Aloevera Kanti Odyc",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_138.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 139,
+    "name": "DRC Store - International Plus Smooth Fragrant",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_139.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 140,
+    "name": "DRC Store - Vpatanjali Neem Kanti Body",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_140.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 141,
+    "name": "DRC Quality Mandi Grains & Staples",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 85.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_141.jpg",
+    "categoryId": 1,
+    "unit": "kg"
+  },
+  {
+    "index": 142,
+    "name": "DRC Krishna Daily Essential #142",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_142.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 143,
+    "name": "DRC Store - Leunaen M019 Enueo Leu",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_143.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 144,
+    "name": "DRC Krishna Daily Essential #144",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_144.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 145,
+    "name": "DRC Krishna Daily Essential #145",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_145.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 146,
+    "name": "DRC Store - Old Pack Old Pack",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_146.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 147,
+    "name": "DRC Store - Lifebuoy Olog 100 Stronger",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_147.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 148,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_148.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 149,
+    "name": "DRC Store - Hald Chandan Body Cleanser",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_149.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 150,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_150.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 151,
+    "name": "DRC Krishna Daily Essential #151",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_151.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 152,
+    "name": "DRC Krishna Daily Essential #152",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_152.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 153,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_153.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 154,
+    "name": "DRC Store - Leak Free Allodayo Heavy",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_154.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 155,
+    "name": "DRC Krishna Daily Essential #155",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_155.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 156,
+    "name": "DRC Store - Hygiene Comfort Oun Hygiene",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_156.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 157,
+    "name": "DRC Krishna Daily Essential #157",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_157.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 158,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_158.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 159,
+    "name": "DRC Krishna Daily Essential #159",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_159.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 160,
+    "name": "DRC Krishna Daily Essential #160",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_160.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 161,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_161.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 162,
+    "name": "DRC Krishna Daily Essential #162",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_162.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 163,
+    "name": "DRC Krishna Daily Essential #163",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_163.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 164,
+    "name": "DRC Krishna Daily Essential #164",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_164.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 165,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_165.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 166,
+    "name": "DRC Krishna Daily Essential #166",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_166.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 167,
+    "name": "DRC Krishna Daily Essential #167",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_167.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 168,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_168.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 169,
+    "name": "DRC Krishna Daily Essential #169",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_169.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 170,
+    "name": "DRC Krishna Daily Essential #170",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_170.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 171,
+    "name": "Cadbury Bournvita 2X Strength Pro-Health Drink 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 245.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_171.jpg",
+    "categoryId": 6,
+    "unit": "box"
+  },
+  {
+    "index": 172,
+    "name": "DRC Krishna Daily Essential #172",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_172.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 173,
+    "name": "DRC Krishna Daily Essential #173",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_173.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 174,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_174.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 175,
+    "name": "Daily Nutrition & Energy Drink",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 160.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_175.jpg",
+    "categoryId": 6,
+    "unit": "pack"
+  },
+  {
+    "index": 176,
+    "name": "DRC Krishna Daily Essential #176",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_176.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 177,
+    "name": "DRC Store - Big Bar",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_177.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 178,
+    "name": "DRC Store - Ena Ahabar Advanced Super",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_178.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 179,
+    "name": "DRC Krishna Daily Essential #179",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_179.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 180,
+    "name": "DRC Store - Ele 8311 1914 8311",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_180.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 181,
+    "name": "DRC Store - Aonaoua Vate Ezyann",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_181.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 182,
+    "name": "DRC Store - Vsuna6 Uoep Suna6 Anu",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_182.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 183,
+    "name": "DRC Krishna Daily Essential #183",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_183.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 184,
+    "name": "DRC Store - 410 901023 026041 Since",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_184.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 185,
+    "name": "DRC Krishna Daily Essential #185",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_185.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 186,
+    "name": "DRC Krishna Daily Essential #186",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_186.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 187,
+    "name": "DRC Krishna Daily Essential #187",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_187.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 188,
+    "name": "DRC Store - Noa Lame Aloe Vera",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_188.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 189,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_189.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 190,
+    "name": "DRC Store - Zgate Perfle Flexineck Flo",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_190.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 191,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_191.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 192,
+    "name": "DRC Store - Power 100 Lemons",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_192.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 193,
+    "name": "DRC Store - Pet Bottle Trusted Over",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_193.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 194,
+    "name": "DRC Krishna Daily Essential #194",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_194.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 195,
+    "name": "DRC Store - Mahabar Advanced Super Whiteness",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_195.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 196,
+    "name": "DRC Store - Vsnol N31 Ooyou3Mod",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_196.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 197,
+    "name": "DRC Store - Rust Guardtm Shaves",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_197.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 198,
+    "name": "DRC Krishna Daily Essential #198",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_198.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 199,
+    "name": "High Action Laundry Detergent Wash 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_199.jpg",
+    "categoryId": 8,
+    "unit": "pack"
+  },
+  {
+    "index": 200,
+    "name": "DRC Krishna Daily Essential #200",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_200.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 201,
+    "name": "DRC Store - Improved Formula Powder Premium",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_201.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 202,
+    "name": "DRC Krishna Daily Essential #202",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_202.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 203,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_203.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 204,
+    "name": "DRC Store - Dettol Multipiccc Pack Details",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_204.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 205,
+    "name": "DRC Krishna Daily Essential #205",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_205.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 206,
+    "name": "DRC Krishna Daily Essential #206",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_206.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 207,
+    "name": "DRC Krishna Daily Essential #207",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_207.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 208,
+    "name": "DRC Krishna Daily Essential #208",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_208.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 209,
+    "name": "DRC Store - Aloe Vera Super Satir",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_209.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 210,
+    "name": "DRC Krishna Daily Essential #210",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_210.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 211,
+    "name": "DRC Krishna Daily Essential #211",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_211.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 212,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_212.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 213,
+    "name": "DRC Store - Clean Power Double Power",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_213.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 214,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_214.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 215,
+    "name": "DRC Krishna Daily Essential #215",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_215.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 216,
+    "name": "DRC Store - Deep Clean Power Double",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_216.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 217,
+    "name": "High Action Laundry Detergent Wash 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_217.jpg",
+    "categoryId": 8,
+    "unit": "pack"
+  },
+  {
+    "index": 218,
+    "name": "DRC Store - Mouse Ray Glue Traps",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_218.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 219,
+    "name": "DRC Krishna Daily Essential #219",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_219.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 220,
+    "name": "DRC Store - Cherry More Shine Black",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_220.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 221,
+    "name": "DRC Store - Cheny Voss More Shine",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_221.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 222,
+    "name": "DRC Krishna Daily Essential #222",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_222.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 223,
+    "name": "DRC Krishna Daily Essential #223",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_223.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 224,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_224.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 225,
+    "name": "DRC Store - Kills Germs Power Plus",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_225.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 226,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_226.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 227,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_227.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 228,
+    "name": "DRC Krishna Daily Essential #228",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_228.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 229,
+    "name": "DRC Krishna Daily Essential #229",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_229.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 230,
+    "name": "DRC Krishna Daily Essential #230",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_230.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 231,
+    "name": "Premium Long Grain Basmati Rice 1 kg",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 120.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_231.jpg",
+    "categoryId": 1,
+    "unit": "kg"
+  },
+  {
+    "index": 232,
+    "name": "DRC Store - Hot Fresh Popcorn Tant",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_232.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 233,
+    "name": "DRC Store - Hot Opcorn Instant Popcorn",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_233.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 234,
+    "name": "High Action Laundry Detergent Wash 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_234.jpg",
+    "categoryId": 8,
+    "unit": "pack"
+  },
+  {
+    "index": 235,
+    "name": "DRC Krishna Daily Essential #235",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_235.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 236,
+    "name": "Fresh Dairy & Morning Breakfast Spread",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 40.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_236.jpg",
+    "categoryId": 4,
+    "unit": "pack"
+  },
+  {
+    "index": 237,
+    "name": "DRC Krishna Daily Essential #237",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_237.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 238,
+    "name": "DRC Krishna Daily Essential #238",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_238.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 239,
+    "name": "DRC Krishna Daily Essential #239",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_239.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 240,
+    "name": "DRC Krishna Daily Essential #240",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_240.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 241,
+    "name": "DRC Store - Sachets Fric Bergen Antion",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_241.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 242,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_242.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 243,
+    "name": "Fresh Dairy & Morning Breakfast Spread",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 40.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_243.jpg",
+    "categoryId": 4,
+    "unit": "pack"
+  },
+  {
+    "index": 244,
+    "name": "DRC Store - Sachets Fric Bergen Sandwich",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_244.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 245,
+    "name": "DRC Krishna Daily Essential #245",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_245.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 246,
+    "name": "DRC Krishna Daily Essential #246",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_246.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 247,
+    "name": "DRC Store - Sachets Fric Bergen Emulsified",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_247.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 248,
+    "name": "DRC Krishna Daily Essential #248",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_248.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 249,
+    "name": "DRC Krishna Daily Essential #249",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_249.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 250,
+    "name": "DRC Krishna Daily Essential #250",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_250.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 251,
+    "name": "DRC Krishna Daily Essential #251",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_251.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 252,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_252.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 253,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_253.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 254,
+    "name": "DRC Krishna Daily Essential #254",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_254.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 255,
+    "name": "DRC Krishna Daily Essential #255",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_255.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 256,
+    "name": "Premium Strong Assam Tea 250g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 140.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_256.jpg",
+    "categoryId": 6,
+    "unit": "pack"
+  },
+  {
+    "index": 257,
+    "name": "DRC Krishna Daily Essential #257",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_257.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 258,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_258.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 259,
+    "name": "DRC Store - Export Quality Silver Ena",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_259.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 260,
+    "name": "DRC Krishna Daily Essential #260",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_260.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 261,
+    "name": "Neha Herbal Henna Hair Color (Natural Brown)",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_261.jpg",
+    "categoryId": 7,
+    "unit": "pack"
+  },
+  {
+    "index": 262,
+    "name": "DRC Store - Crystal Sharpener",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_262.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 263,
+    "name": "DRC Store - Vicini Aavvv 03Ddu Ooe",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_263.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 264,
+    "name": "DRC Store - Apsara Platinum Extra Dark",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_264.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 265,
+    "name": "DRC Store - Bounce Gounce",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_265.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 266,
+    "name": "DRC Store - Apsara Platinum Extra Pencils",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_266.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 267,
+    "name": "DRC Krishna Daily Essential #267",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_267.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 268,
+    "name": "DRC Store - 621 Nataraj Nataraj 621",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_268.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 269,
+    "name": "DRC Store - Cherry More Shine Dark",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_269.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 270,
+    "name": "DRC Krishna Daily Essential #270",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_270.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 271,
+    "name": "DRC Store - Post Eve Eady Aa9",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_271.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 272,
+    "name": "DRC Krishna Daily Essential #272",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_272.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 273,
+    "name": "DRC Krishna Daily Essential #273",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_273.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 274,
+    "name": "DRC Krishna Daily Essential #274",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_274.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 275,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_275.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 276,
+    "name": "DRC Krishna Daily Essential #276",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_276.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 277,
+    "name": "DRC Krishna Daily Essential #277",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_277.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 278,
+    "name": "DRC Krishna Daily Essential #278",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_278.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 279,
+    "name": "DRC Krishna Daily Essential #279",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_279.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 280,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_280.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 281,
+    "name": "DRC Krishna Daily Essential #281",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_281.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 282,
+    "name": "High Action Laundry Detergent Wash 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_282.jpg",
+    "categoryId": 8,
+    "unit": "pack"
+  },
+  {
+    "index": 283,
+    "name": "DRC Krishna Daily Essential #283",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_283.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 284,
+    "name": "DRC Store - 100 Odours Grease Gone",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_284.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 285,
+    "name": "Premium Strong Assam Tea 250g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 140.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_285.jpg",
+    "categoryId": 6,
+    "unit": "pack"
+  },
+  {
+    "index": 286,
+    "name": "DRC Store - Saath Ladenge Dengue Join",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_286.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 287,
+    "name": "DRC Krishna Daily Essential #287",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_287.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 288,
+    "name": "DRC Store - Good Ight Refill Fits",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_288.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 289,
+    "name": "DRC Krishna Daily Essential #289",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_289.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 290,
+    "name": "DRC Store - Saath Join Fight Against",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_290.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 291,
+    "name": "DRC Krishna Daily Essential #291",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_291.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 292,
+    "name": "DRC Krishna Daily Essential #292",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_292.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 293,
+    "name": "DRC Krishna Daily Essential #293",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_293.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 294,
+    "name": "DRC Store - Navn Dniavhs Von Vioni",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_294.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 295,
+    "name": "DRC Krishna Daily Essential #295",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_295.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 296,
+    "name": "DRC Krishna Daily Essential #296",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_296.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 297,
+    "name": "DRC Krishna Daily Essential #297",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_297.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 298,
+    "name": "DRC Krishna Daily Essential #298",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_298.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 299,
+    "name": "DRC Krishna Daily Essential #299",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_299.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 300,
+    "name": "DRC Krishna Daily Essential #300",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_300.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 301,
+    "name": "DRC Krishna Daily Essential #301",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_301.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 302,
+    "name": "DRC Krishna Daily Essential #302",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_302.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 303,
+    "name": "DRC Krishna Daily Essential #303",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_303.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 304,
+    "name": "DRC Krishna Daily Essential #304",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_304.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 305,
+    "name": "Premium Strong Assam Tea 250g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 140.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_305.jpg",
+    "categoryId": 6,
+    "unit": "pack"
+  },
+  {
+    "index": 306,
+    "name": "DRC Store - Gillefe Wilkinsontm Sword",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_306.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 307,
+    "name": "DRC Krishna Daily Essential #307",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_307.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 308,
+    "name": "DRC Krishna Daily Essential #308",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_308.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 309,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_309.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 310,
+    "name": "DRC Store - Days Freshness Donil Air",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_310.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 311,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_311.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 312,
+    "name": "DRC Krishna Daily Essential #312",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_312.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 313,
+    "name": "DRC Krishna Daily Essential #313",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_313.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 314,
+    "name": "DRC Store - 51Xer Pack Fast Relieffrbw",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_314.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 315,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_315.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 316,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_316.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 317,
+    "name": "DRC Krishna Daily Essential #317",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_317.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 318,
+    "name": "Cadbury Bournvita 2X Strength Pro-Health Drink 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 245.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_318.jpg",
+    "categoryId": 6,
+    "unit": "box"
+  },
+  {
+    "index": 319,
+    "name": "DRC Krishna Daily Essential #319",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_319.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 320,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_320.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 321,
+    "name": "DRC Store - Broo Abet",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_321.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 322,
+    "name": "DRC Krishna Daily Essential #322",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_322.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 323,
+    "name": "DRC Store - 401 Leo",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_323.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 324,
+    "name": "DRC Krishna Daily Essential #324",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_324.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 325,
+    "name": "DRC Krishna Daily Essential #325",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_325.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 326,
+    "name": "DRC Krishna Daily Essential #326",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_326.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 327,
+    "name": "DRC Krishna Daily Essential #327",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_327.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 328,
+    "name": "DRC Store - Cut Rose Premium Dhoop",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_328.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 329,
+    "name": "DRC Krishna Daily Essential #329",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_329.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 330,
+    "name": "DRC Store - Cut Cquggal Premium Dhoop",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_330.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 331,
+    "name": "DRC Krishna Daily Essential #331",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_331.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 332,
+    "name": "DRC Store - Ogr Remi Dhoop Dhoni",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_332.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 333,
+    "name": "Cadbury Bournvita 2X Strength Pro-Health Drink 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 245.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_333.jpg",
+    "categoryId": 6,
+    "unit": "box"
+  },
+  {
+    "index": 334,
+    "name": "DRC Store - Boro Plus Healthy Skin",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_334.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 335,
+    "name": "Cadbury Bournvita 2X Strength Pro-Health Drink 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 245.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_335.jpg",
+    "categoryId": 6,
+    "unit": "box"
+  },
+  {
+    "index": 336,
+    "name": "DRC Krishna Daily Essential #336",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_336.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 337,
+    "name": "DRC Store - Ehow Sndni Unvnb Nno",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_337.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 338,
+    "name": "Cadbury Bournvita 2X Strength Pro-Health Drink 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 245.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_338.jpg",
+    "categoryId": 6,
+    "unit": "box"
+  },
+  {
+    "index": 339,
+    "name": "DRC Krishna Daily Essential #339",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_339.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 340,
+    "name": "DRC Krishna Daily Essential #340",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_340.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 341,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_341.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 342,
+    "name": "DRC Store - Isndni Alnvn Lon",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_342.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 343,
+    "name": "Fresh Dairy & Morning Breakfast Spread",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 40.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_343.jpg",
+    "categoryId": 4,
+    "unit": "pack"
+  },
+  {
+    "index": 344,
+    "name": "DRC Selected Kitchen Spices & Masala",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_344.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 345,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_345.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 346,
+    "name": "DRC Krishna Daily Essential #346",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_346.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 347,
+    "name": "DRC Krishna Daily Essential #347",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_347.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 348,
+    "name": "Fresh Dairy & Morning Breakfast Spread",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 40.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_348.jpg",
+    "categoryId": 4,
+    "unit": "pack"
+  },
+  {
+    "index": 349,
+    "name": "DRC Krishna Daily Essential #349",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_349.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 350,
+    "name": "DRC Krishna Daily Essential #350",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_350.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 351,
+    "name": "DRC Krishna Daily Essential #351",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_351.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 352,
+    "name": "DRC Krishna Daily Essential #352",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_352.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 353,
+    "name": "DRC Krishna Daily Essential #353",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_353.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 354,
+    "name": "DRC Store - Sulk Ilda Rya Aloe",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_354.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 355,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_355.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 356,
+    "name": "High Action Laundry Detergent Wash 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_356.jpg",
+    "categoryId": 8,
+    "unit": "pack"
+  },
+  {
+    "index": 357,
+    "name": "DRC Store - Kesh Kanti Anti Dandruff",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_357.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 358,
+    "name": "Household Cleaning Essential",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_358.jpg",
+    "categoryId": 8,
+    "unit": "pcs"
+  },
+  {
+    "index": 359,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_359.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 360,
+    "name": "DRC Store - Patan Jall Saundgfyq Aloe",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_360.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 361,
+    "name": "DRC Store - Save Odonil Air Freshener",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_361.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 362,
+    "name": "DRC Store - Barnier Men Clay Anti",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_362.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 363,
+    "name": "DRC Store - N250 New Power Dengue",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_363.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 364,
+    "name": "High Action Laundry Detergent Wash 500g",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_364.jpg",
+    "categoryId": 8,
+    "unit": "pack"
+  },
+  {
+    "index": 365,
+    "name": "DRC Store - Power Mosquito Mosquitoes",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_365.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 366,
+    "name": "DRC Krishna Daily Essential #366",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_366.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 367,
+    "name": "Fresh Dairy & Morning Breakfast Spread",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 40.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_367.jpg",
+    "categoryId": 4,
+    "unit": "pack"
+  },
+  {
+    "index": 368,
+    "name": "DRC Krishna Daily Essential #368",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_368.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 369,
+    "name": "DRC Krishna Daily Essential #369",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_369.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 370,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_370.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 371,
+    "name": "DRC Krishna Daily Essential #371",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_371.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 372,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_372.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 373,
+    "name": "DRC Krishna Daily Essential #373",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_373.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 374,
+    "name": "DRC Krishna Daily Essential #374",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_374.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 375,
+    "name": "Pure Mustard & Cooking Oil 1 L",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_375.jpg",
+    "categoryId": 2,
+    "unit": "bottle"
+  },
+  {
+    "index": 376,
+    "name": "Herbal Nourishing Hair Care",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_376.jpg",
+    "categoryId": 7,
+    "unit": "bottle"
+  },
+  {
+    "index": 377,
+    "name": "DRC Krishna Daily Essential #377",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_377.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 378,
+    "name": "Herbal Nourishing Hair Care",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 3.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_378.jpg",
+    "categoryId": 7,
+    "unit": "sachet"
+  },
+  {
+    "index": 379,
+    "name": "Herbal Nourishing Hair Care",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 145.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_379.jpg",
+    "categoryId": 7,
+    "unit": "bottle"
+  },
+  {
+    "index": 380,
+    "name": "DRC Krishna Daily Essential #380",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 25.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_380.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 381,
+    "name": "Herbal Nourishing Hair Care",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 3.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_381.jpg",
+    "categoryId": 7,
+    "unit": "sachet"
+  },
+  {
+    "index": 382,
+    "name": "DRC Krishna Daily Essential #382",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_382.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 383,
+    "name": "DRC Krishna Daily Essential #383",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 55.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_383.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 384,
+    "name": "DRC Store - All New 1948 Cycle",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_384.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 385,
+    "name": "DRC Store - Rce Smells Perfume Parfum",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_385.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 386,
+    "name": "DRC Krishna Daily Essential #386",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_386.jpg",
+    "categoryId": 2,
+    "unit": "pack"
+  },
+  {
+    "index": 387,
+    "name": "DRC Krishna Daily Essential #387",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 45.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_387.jpg",
+    "categoryId": 3,
+    "unit": "pack"
+  },
+  {
+    "index": 388,
+    "name": "DRC Store - Zed Luxury Presh Pheopple",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 35.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_388.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  },
+  {
+    "index": 389,
+    "name": "DRC Krishna Daily Essential #389",
+    "description": "Quality grocery item from DRC Krishna General Store.",
+    "price": 65.0,
+    "stock": 50,
+    "imageUrl": "/uploads/drc_prod_389.jpg",
+    "categoryId": 5,
+    "unit": "pack"
+  }
+]

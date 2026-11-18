@@ -1,7 +1,7 @@
 import { storage } from "../utils/storage";
 import { ApiErrorBody } from "../types";
 
-export const BASE_URL = process.env.EXPO_PUBLIC_API_URL || "https://13-206-156-137.sslip.io";
+export const BASE_URL = process.env.EXPO_PUBLIC_API_URL || "https://www.drckrishna.shop";
 
 type UnauthorizedListener = () => void;
 let unauthorizedListener: UnauthorizedListener | null = null;

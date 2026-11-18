@@ -17,6 +17,7 @@ import { useAuth } from "../../context/AuthContext";
 import { Button } from "../../components/Button";
 import { Input } from "../../components/Input";
 import { storage } from "../../utils/storage";
+import { BASE_URL } from "../../api/client";
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -24,7 +25,7 @@ type Props = NativeStackScreenProps<AuthStackParamList, "Login">;
 
 export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
   const insets = useSafeAreaInsets();
-  const { login, refreshAuth } = useAuth();
+  const { login, refreshAuth, switchMode } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -37,7 +38,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
   async function handleGoogleLogin() {
     try {
       setGoogleLoading(true);
-      const authUrl = "https://13-206-156-137.sslip.io/login?mobile=1";
+      const authUrl = `${BASE_URL.replace(/\/$/, "")}/login?mobile=1`;
       const result = await WebBrowser.openAuthSessionAsync(authUrl, "drckrishna://");
 
       if (result.type === "success" && result.url) {
@@ -50,12 +51,52 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
           const userStr = params.get("user");
           if (token) {
             await storage.setToken(token);
+            let parsedUser = null;
             if (userStr) {
               try {
-                await storage.setUser(JSON.parse(userStr));
+                parsedUser = JSON.parse(decodeURIComponent(userStr));
+              } catch (_) {
+                try {
+                  parsedUser = JSON.parse(userStr);
+                } catch (_) {}
+              }
+            }
+            if (!parsedUser) {
+              try {
+                const parts = token.split(".");
+                if (parts.length === 3) {
+                  const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+                  const jsonStr = decodeURIComponent(
+                    escape(
+                      typeof atob === "function"
+                        ? atob(base64)
+                        : (globalThis as any).Buffer?.from(base64, "base64").toString("binary") || ""
+                    )
+                  );
+                  const payload = JSON.parse(jsonStr);
+                  parsedUser = {
+                    token,
+                    email: payload.sub || "",
+                    name: payload.name || payload.sub?.split("@")[0] || "Customer",
+                    role: (payload.role || "CUSTOMER").toUpperCase(),
+                  };
+                }
               } catch (_) {}
             }
+            if (!parsedUser) {
+              parsedUser = {
+                token,
+                email: "",
+                name: "Customer",
+                role: "CUSTOMER",
+              };
+            }
+            await storage.setUser(parsedUser);
+            await storage.setActiveRole(roleHint);
             await refreshAuth();
+            if (parsedUser.role === "ADMIN" && roleHint === "CUSTOMER") {
+              await switchMode("CUSTOMER");
+            }
             return;
           }
         }
@@ -75,7 +116,10 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
 
     try {
       setLoading(true);
-      const res = await login(email.trim(), password);
+      const res = await login(email.trim(), password, roleHint);
+      if (res.role === "ADMIN" && roleHint === "CUSTOMER") {
+        await switchMode("CUSTOMER");
+      }
       // Login automatically triggers state change in RootNavigator
     } catch (err: any) {
       Alert.alert("Login Failed", err.message || "Invalid credentials. Please try again.");
@@ -85,9 +129,15 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
   }
 
   function fillDemoOwner() {
-    setEmail("itspawanyadavv@gmail.com");
-    setPassword("");
+    setEmail("amanyadav182000@gmail.com");
+    setPassword("Aman@123");
     setRoleHint("ADMIN");
+  }
+
+  function fillDemoCustomer() {
+    setEmail("customer@drcstore.com");
+    setPassword("Customer@123");
+    setRoleHint("CUSTOMER");
   }
 
   return (
@@ -183,13 +233,19 @@ export const LoginScreen: React.FC<Props> = ({ navigation, route }) => {
           {roleHint === "ADMIN" && (
             <TouchableOpacity style={styles.demoBtn} onPress={fillDemoOwner}>
               <Text style={styles.demoText}>
-                Use owner email (itspawanyadavv@gmail.com)
+                ⚡ Fill Store Owner Login (amanyadav182000@gmail.com)
               </Text>
             </TouchableOpacity>
           )}
 
           {roleHint === "CUSTOMER" && (
             <>
+              <TouchableOpacity style={[styles.demoBtn, { marginTop: 10, marginBottom: 8 }]} onPress={fillDemoCustomer}>
+                <Text style={styles.demoText}>
+                  ⚡ Quick Fill Customer Demo (customer@drcstore.com)
+                </Text>
+              </TouchableOpacity>
+
               <View style={styles.dividerRow}>
                 <View style={styles.dividerLine} />
                 <Text style={styles.dividerText}>OR</Text>

@@ -21,7 +21,7 @@ type NavProp = NativeStackNavigationProp<CustomerStackParamList>;
 export const ProfileScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NavProp>();
-  const { user, logout } = useAuth();
+  const { user, logout, switchMode } = useAuth();
 
   const [logoutModal, setLogoutModal] = useState(false);
 
@@ -47,6 +47,24 @@ export const ProfileScreen: React.FC = () => {
           { paddingBottom: insets.bottom + 40 },
         ]}
       >
+        {/* If Store Owner is in Customer View, provide 1-tap jump to Owner Portal */}
+        {user?.role === "ADMIN" && (
+          <TouchableOpacity
+            style={styles.adminSwitchBanner}
+            onPress={() => switchMode("ADMIN")}
+            activeOpacity={0.8}
+          >
+            <View style={styles.adminSwitchIconBox}>
+              <Text style={styles.adminSwitchIcon}>👑</Text>
+            </View>
+            <View style={styles.adminSwitchTextCol}>
+              <Text style={styles.adminSwitchTitle}>Store Owner Dashboard</Text>
+              <Text style={styles.adminSwitchSub}>You are logged in as Owner. Tap to manage orders & store.</Text>
+            </View>
+            <Text style={styles.adminSwitchArrow}>→</Text>
+          </TouchableOpacity>
+        )}
+
         {/* User Card */}
         <View style={styles.userCard}>
           <View style={styles.avatar}>
@@ -58,7 +76,7 @@ export const ProfileScreen: React.FC = () => {
             <Text style={styles.userName}>{user?.name || "Customer"}</Text>
             <Text style={styles.userEmail}>{user?.email || "No email"}</Text>
             <View style={styles.roleBadge}>
-              <Text style={styles.roleText}>Verified Customer</Text>
+              <Text style={styles.roleText}>{user?.role === "ADMIN" ? "Store Owner (Shopping View)" : "Verified Customer"}</Text>
             </View>
           </View>
         </View>
@@ -162,6 +180,47 @@ const styles = StyleSheet.create({
   },
   scroll: {
     padding: 16,
+  },
+  adminSwitchBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#0F1F35",
+    borderRadius: 16,
+    padding: 14,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: "#1E293B",
+  },
+  adminSwitchIconBox: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: "#1E293B",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 12,
+  },
+  adminSwitchIcon: {
+    fontSize: 20,
+  },
+  adminSwitchTextCol: {
+    flex: 1,
+  },
+  adminSwitchTitle: {
+    fontSize: 14,
+    fontWeight: "800",
+    color: "#FBBF24",
+  },
+  adminSwitchSub: {
+    fontSize: 11,
+    color: "#94A3B8",
+    marginTop: 2,
+  },
+  adminSwitchArrow: {
+    fontSize: 18,
+    color: "#FBBF24",
+    fontWeight: "bold",
+    marginLeft: 8,
   },
   userCard: {
     flexDirection: "row",

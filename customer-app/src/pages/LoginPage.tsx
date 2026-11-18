@@ -65,7 +65,9 @@ export function LoginPage() {
             if (response.credential) {
               try {
                 await loginWithGoogle(response.credential);
-                navigate(returnTo, { replace: true });
+                if (searchParams.get("mobile") !== "1") {
+                  navigate(returnTo, { replace: true });
+                }
               } catch (error) {
                 setError("root", {
                   message: error instanceof Error ? error.message : "Google sign in failed.",
@@ -85,16 +87,42 @@ export function LoginPage() {
     }, 200);
 
     return () => clearInterval(interval);
-  }, [googleClientId, loginWithGoogle, navigate, returnTo, setError]);
+  }, [googleClientId, loginWithGoogle, navigate, returnTo, searchParams, setError]);
 
   const submit = handleSubmit(async (values) => {
     try {
       await login(values.email.trim().toLowerCase(), values.password);
-      navigate(returnTo, { replace: true });
+      if (searchParams.get("mobile") !== "1") {
+        navigate(returnTo, { replace: true });
+      }
     } catch (error) {
       setError("root", { message: error instanceof Error ? error.message : "Unable to sign in." });
     }
   });
+
+  const isMobile = searchParams.get("mobile") === "1";
+
+  if (user && isMobile) {
+    const deepLink = `drckrishna://auth?token=${encodeURIComponent(user.token)}&user=${encodeURIComponent(JSON.stringify(user))}`;
+    return (
+      <section className="auth-section container">
+        <div className="auth-card" style={{ textAlign: "center", padding: "40px 24px" }}>
+          <div style={{ fontSize: "52px", marginBottom: "16px" }}>🎉</div>
+          <h1>Login Successful!</h1>
+          <p style={{ margin: "12px 0 24px", color: "#64748B", fontSize: "16px" }}>
+            Welcome back, <strong>{user.name}</strong>! Returning to the DRC Krishna app...
+          </p>
+          <a
+            href={deepLink}
+            className="button button--primary button--wide"
+            style={{ display: "inline-block", textDecoration: "none", padding: "14px 24px", fontSize: "16px", fontWeight: "bold" }}
+          >
+            Open DRC Krishna App
+          </a>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="auth-section container">

@@ -17,7 +17,7 @@ import { formatCurrency } from "../../utils/formatters";
 
 export const OwnerProfileScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
-  const { user, logout } = useAuth();
+  const { user, logout, switchMode } = useAuth();
 
   const [storeInfo, setStoreInfo] = useState<StoreInfo | null>(null);
   const [logoutModal, setLogoutModal] = useState(false);
@@ -61,6 +61,22 @@ export const OwnerProfileScreen: React.FC = () => {
             </View>
           </View>
         </View>
+
+        {/* Switch to Customer Store View */}
+        <TouchableOpacity
+          style={styles.switchModeBtn}
+          onPress={() => switchMode("CUSTOMER")}
+          activeOpacity={0.8}
+        >
+          <View style={styles.switchModeIconBox}>
+            <Text style={styles.switchModeIcon}>🛍️</Text>
+          </View>
+          <View style={styles.switchModeTextCol}>
+            <Text style={styles.switchModeTitle}>Switch to Customer Store</Text>
+            <Text style={styles.switchModeSub}>Browse catalog, test cart & place customer orders</Text>
+          </View>
+          <Text style={styles.switchModeArrow}>→</Text>
+        </TouchableOpacity>
 
         {/* Store Delivery Rules Card */}
         <View style={styles.card}>
@@ -267,5 +283,46 @@ const styles = StyleSheet.create({
     color: "#DC2626",
     fontSize: 14,
     fontWeight: "800",
+  },
+  switchModeBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#0F1F35",
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: "#1E293B",
+  },
+  switchModeIconBox: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    backgroundColor: "#1E293B",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 14,
+  },
+  switchModeIcon: {
+    fontSize: 22,
+  },
+  switchModeTextCol: {
+    flex: 1,
+  },
+  switchModeTitle: {
+    fontSize: 15,
+    fontWeight: "800",
+    color: "#FFFFFF",
+  },
+  switchModeSub: {
+    fontSize: 12,
+    color: "#94A3B8",
+    marginTop: 2,
+  },
+  switchModeArrow: {
+    fontSize: 20,
+    color: "#38BDF8",
+    fontWeight: "bold",
+    marginLeft: 8,
   },
 });

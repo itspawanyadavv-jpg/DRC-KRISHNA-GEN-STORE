@@ -14,7 +14,7 @@ import { OwnerNavigator } from "./OwnerNavigator";
 const AuthStack = createNativeStackNavigator<AuthStackParamList>();
 
 export function RootNavigator() {
-  const { user, role, isLoading } = useAuth();
+  const { user, role, activeRole, isLoading } = useAuth();
 
   if (isLoading) {
     return (
@@ -24,6 +24,8 @@ export function RootNavigator() {
       </View>
     );
   }
+
+  const effectiveRole = activeRole || role;
 
   return (
     <NavigationContainer
@@ -47,7 +49,7 @@ export function RootNavigator() {
           <AuthStack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
           <AuthStack.Screen name="ResetPassword" component={ResetPasswordScreen} />
         </AuthStack.Navigator>
-      ) : role === "ADMIN" ? (
+      ) : effectiveRole === "ADMIN" ? (
         // Store Owner / Administrator Mode
         <OwnerNavigator />
       ) : (

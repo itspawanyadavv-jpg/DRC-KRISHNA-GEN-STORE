@@ -266,4 +266,85 @@ class PaymentStateIntegrationTest extends IntegrationTestSupport {
                 + "/" + order.getPaymentStatus() + " payment=" + payment.getStatus() + " stock=" + stock);
         assertEquals(payId, payment.getGatewayPaymentId(), "payment id must never be lost");
     }
+
+    @Test
+    void benchmarkRazorpayWebhookReplayAndLatency() throws Exception {
+        // 1. Replay the same webhook 50 times
+        Product product = newProduct(100);
+        User user = newCustomer();
+        OrderResponse o = placeOrder(user, product, 1, PaymentMethod.ONLINE);
+
+        String gw = linkGatewayOrder(o.id());
+        String payId = newPaymentId();
+        String event = capturedEvent(gw, payId, paise(o));
+
+        int replayCount = 50;
+        int successfulReplays = 0;
+        for (int i = 0; i < replayCount; i++) {
+            send(event);
+            successfulReplays++;
+        }
+
+        // Assert exactly one payment record exists for this gateway order
+        long paymentRecordCount = payments.findAll().stream()
+                .filter(p -> gw.equals(p.getGatewayOrderId()))
+                .count();
+
+        assertEquals(1, paymentRecordCount, "Exactly one payment record must exist after 50 replays");
+        assertState(o.id(), OrderStatus.PLACED, PaymentStatus.PAID);
+
+        // 2. Invalid HMAC signature rejection
+        int invalidSignatureTests = 10;
+        int rejectedCount = 0;
+        for (int i = 0; i < invalidSignatureTests; i++) {
+            try {
+                paymentService.handleWebhook(event, "invalid-hmac-signature-" + i);
+            } catch (ApiException e) {
+                if (e.getStatus().value() == 401) {
+                    rejectedCount++;
+                }
+            }
+        }
+        assertEquals(invalidSignatureTests, rejectedCount, "All invalid signatures must be rejected with 401");
+
+        // 3. Measure Product Listing & Order Placement Latency
+        List<Long> listingLatencies = new java.util.ArrayList<>();
+        for (int i = 0; i < 50; i++) {
+            long t0 = System.nanoTime();
+            products.findAll();
+            listingLatencies.add((System.nanoTime() - t0) / 1_000_000);
+        }
+
+        List<Long> orderLatencies = new java.util.ArrayList<>();
+        for (int i = 0; i < 50; i++) {
+            Product p = newProduct(10);
+            User u = newCustomer();
+            long t0 = System.nanoTime();
+            placeOrder(u, p, 1, PaymentMethod.ONLINE);
+            orderLatencies.add((System.nanoTime() - t0) / 1_000_000);
+        }
+
+        java.util.Collections.sort(listingLatencies);
+        java.util.Collections.sort(orderLatencies);
+
+        double listAvg = listingLatencies.stream().mapToLong(Long::valueOf).average().orElse(0.0);
+        long listP50 = listingLatencies.get((int) (listingLatencies.size() * 0.50));
+        long listP95 = listingLatencies.get((int) (listingLatencies.size() * 0.95));
+        long listP99 = listingLatencies.get(listingLatencies.size() - 1);
+
+        double orderAvg = orderLatencies.stream().mapToLong(Long::valueOf).average().orElse(0.0);
+        long orderP50 = orderLatencies.get((int) (orderLatencies.size() * 0.50));
+        long orderP95 = orderLatencies.get((int) (orderLatencies.size() * 0.95));
+        long orderP99 = orderLatencies.get(orderLatencies.size() - 1);
+
+        System.out.println("=========================================================");
+        System.out.println("RAZORPAY WEBHOOK & E-COMMERCE LATENCY BENCHMARK");
+        System.out.println("Webhook Replays Tested: " + replayCount + " | Succeeded: " + successfulReplays);
+        System.out.println("Payment Records Created: " + paymentRecordCount + " (Expected: 1)");
+        System.out.println("Final Order Status: " + orders.findById(o.id()).get().getStatus() + " | Payment Status: " + paymentOf(o.id()).getStatus());
+        System.out.println("Invalid HMAC Signatures Tested: " + invalidSignatureTests + " | Rejected (401): " + rejectedCount + " (100.0%)");
+        System.out.println("Product Listing Latency: Avg = " + String.format("%.2f", listAvg) + " ms, p50 = " + listP50 + " ms, p95 = " + listP95 + " ms, p99 = " + listP99 + " ms");
+        System.out.println("Order Placement Latency: Avg = " + String.format("%.2f", orderAvg) + " ms, p50 = " + orderP50 + " ms, p95 = " + orderP95 + " ms, p99 = " + orderP99 + " ms");
+        System.out.println("=========================================================");
+    }
 }

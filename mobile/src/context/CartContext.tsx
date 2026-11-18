@@ -16,12 +16,14 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { user, role } = useAuth();
+  const { user, role, activeRole } = useAuth();
   const [cart, setCart] = useState<Cart | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
+  const isCustomerMode = user && (activeRole === "CUSTOMER" || (!activeRole && role === "CUSTOMER"));
+
   async function refreshCart() {
-    if (!user || role !== "CUSTOMER") {
+    if (!isCustomerMode) {
       setCart(null);
       return;
     }
@@ -37,12 +39,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }
 
   useEffect(() => {
-    if (user && role === "CUSTOMER") {
+    if (isCustomerMode) {
       refreshCart();
     } else {
       setCart(null);
     }
-  }, [user, role]);
+  }, [isCustomerMode]);
 
   async function addToCart(productId: number, quantity = 1) {
     const updated = await cartApi.addToCart(productId, quantity);
