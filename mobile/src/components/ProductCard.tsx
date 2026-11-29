@@ -45,7 +45,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <Image
             source={{ uri: mediaUrl }}
             style={styles.image}
-            resizeMode="cover"
+            resizeMode="contain"
           />
         ) : (
           <View style={styles.placeholderImage}>
@@ -147,7 +147,8 @@ const styles = StyleSheet.create({
   imageContainer: {
     height: 125,
     borderRadius: 12,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: "#FFFFFF",
+    padding: 6,
     overflow: "hidden",
     alignItems: "center",
     justifyContent: "center",
