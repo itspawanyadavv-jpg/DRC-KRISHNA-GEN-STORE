@@ -1,17 +1,17 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Mukta:wght@400;500;600;700&display=swap");
 
 :root {
-  --ink: #151a33; --muted: #5b6180;
-  --blue: #243a9e; --blue-dark: #172a78; --blue-deep: #0f1a52; --blue-tint: #e9ecfa;
-  --turmeric: #f5b700; --turmeric-soft: #fff3c4;
-  --chilli: #c62f1c; --chilli-soft: #fdebe7;
-  --leaf: #1f7a4d; --leaf-soft: #e3f4ea;
+  --ink: #0f172a; --muted: #526075;
+  --blue: #14245c; --blue-dark: #0e1a44; --blue-deep: #0b163d; --blue-tint: #eef2ff;
+  --turmeric: #f59e0b; --turmeric-soft: #fef3c7;
+  --chilli: #dc2626; --chilli-soft: #fee2e2;
+  --leaf: #0d9488; --leaf-soft: #ccfbf1;
   --violet: #5b2fa3; --violet-soft: #efe7fb;
-  --paper: #f5f6fa; --line: #dde0ec; --surface: #fff;
+  --paper: #faf8f4; --line: #e6e2d8; --surface: #fff;
   --radius: 14px;
-  --display: "Bricolage Grotesque", "Mukta", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
   color: var(--ink); background: var(--paper);
-  font-family: "Mukta", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px; line-height: 1.5; font-synthesis: none; text-rendering: optimizeLegibility;
 }
 * { box-sizing: border-box; }
@@ -328,3 +328,90 @@ input:not([type="file"]):focus, select:focus, textarea:focus { outline: 0; borde
   .panel { border: 1px solid #ccc !important; box-shadow: none !important; page-break-inside: avoid; margin-bottom: 12px !important; }
 }
 
+
+
+/* DRC Krishna Owner Analytics & Coupons */
+.drc-analytics-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+.drc-bar-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  align-items: end;
+  height: 190px;
+  padding-top: 16px;
+}
+.drc-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+.drc-bar-val { font-size: 0.72rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.drc-bar-track {
+  flex: 1;
+  width: 100%;
+  max-width: 36px;
+  background: var(--blue-tint);
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.drc-bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, var(--turmeric) 0%, var(--blue) 100%);
+  border-radius: 8px 8px 0 0;
+  transition: height 0.3s ease;
+}
+.drc-bar-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+.drc-top-list { display: grid; gap: 10px; }
+.drc-top-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border-radius: 10px;
+}
+.drc-top-row strong { display: block; font-size: 0.92rem; }
+.drc-top-row small { color: var(--muted); font-size: 0.78rem; }
+.drc-top-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--blue-tint);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+}
+.search-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 12px;
+  min-width: 260px;
+}
+.search-inline input { border: none; outline: none; padding: 9px 0; width: 100%; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: grid; gap: 6px; font-weight: 600; font-size: 0.9rem; }
+.field input, .field select {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: #fff;
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+@media (max-width: 900px) {
+  .drc-analytics-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}

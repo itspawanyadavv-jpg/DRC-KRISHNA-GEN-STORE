@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { CustomerStackParamList } from "../../navigation/types";
 import { orderApi } from "../../api/orderApi";
+import { useCart } from "../../context/CartContext";
 import { Order } from "../../types";
 import { Header } from "../../components/Header";
 import { OrderStatusBadge } from "../../components/OrderStatusBadge";
@@ -27,11 +28,13 @@ type Props = NativeStackScreenProps<CustomerStackParamList, "OrderDetails">;
 export const OrderDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   const insets = useSafeAreaInsets();
   const { orderId } = route.params;
+  const { refreshCart } = useCart();
 
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [reordering, setReordering] = useState(false);
   const [confirmCancelModal, setConfirmCancelModal] = useState(false);
 
   async function loadOrder() {
@@ -61,6 +64,19 @@ export const OrderDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
       Alert.alert("Cancellation Failed", e.message || "This order cannot be cancelled.");
     } finally {
       setCancelling(false);
+    }
+  };
+
+  const handleReorder = async () => {
+    try {
+      setReordering(true);
+      await orderApi.reorder(orderId);
+      await refreshCart();
+      navigation.navigate("CustomerTabs" as any, { screen: "Cart" });
+    } catch (e: any) {
+      Alert.alert("Reorder Unavailable", e.message || "Could not reorder items.");
+    } finally {
+      setReordering(false);
     }
   };
 
@@ -166,6 +182,16 @@ export const OrderDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
             <Text style={styles.billLabel}>Subtotal</Text>
             <Text style={styles.billValue}>{formatCurrency(order.subtotal)}</Text>
           </View>
+          {order.discountAmount && order.discountAmount > 0 ? (
+            <View style={styles.billRow}>
+              <Text style={[styles.billLabel, { color: "#0D9488", fontWeight: "700" }]}>
+                Discount{order.couponCode ? ` (${order.couponCode})` : ""}
+              </Text>
+              <Text style={[styles.billValue, { color: "#0D9488", fontWeight: "700" }]}>
+                -{formatCurrency(order.discountAmount)}
+              </Text>
+            </View>
+          ) : null}
           <View style={styles.billRow}>
             <Text style={styles.billLabel}>Delivery Fee</Text>
             <Text style={styles.billValue}>
@@ -192,6 +218,16 @@ export const OrderDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
             <PaymentStatusBadge status={order.paymentStatus} />
           </View>
         </View>
+
+        {/* Reorder Action */}
+        <Button
+          title={reordering ? "Adding Items..." : "🔄 Reorder Items"}
+          variant="primary"
+          size="large"
+          isLoading={reordering}
+          onPress={handleReorder}
+          style={{ marginTop: 12 }}
+        />
 
         {/* Cancel Order Action */}
         {canCancel && (

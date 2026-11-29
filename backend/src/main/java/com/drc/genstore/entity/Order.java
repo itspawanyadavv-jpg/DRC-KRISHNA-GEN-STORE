@@ -34,6 +34,10 @@ public class Order {
     @Column(precision = 10, scale = 2)
     private BigDecimal subtotal;
     @Column(precision = 10, scale = 2)
+    private BigDecimal discountAmount = BigDecimal.ZERO;
+    @Column(length = 40)
+    private String couponCode;
+    @Column(precision = 10, scale = 2)
     private BigDecimal deliveryFee;
     @Column(precision = 10, scale = 2)
     private BigDecimal total;

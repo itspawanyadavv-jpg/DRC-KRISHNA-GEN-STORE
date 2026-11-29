@@ -5,6 +5,8 @@ import type {
   AuthResponse,
   Cart,
   Category,
+  Coupon,
+  CouponValidation,
   DeliveryCheck,
   Order,
   PageResponse,
@@ -49,15 +51,17 @@ export const authApi = {
     }),
 };
 
-export function getProducts(filters: { q?: string; categoryId?: number; page?: number } = {}) {
+export function getProducts(filters: { q?: string; categoryId?: number; page?: number; size?: number } = {}) {
   const parameters = new URLSearchParams({
     page: String(filters.page ?? 0),
-    size: "12",
+    size: String(filters.size ?? 12),
   });
   if (filters.q?.trim()) parameters.set("q", filters.q.trim());
   if (filters.categoryId) parameters.set("categoryId", String(filters.categoryId));
   return apiRequest<PageResponse<Product>>(`/api/products?${parameters}`);
 }
+
+export const getProduct = (id: number) => apiRequest<Product>(`/api/products/${id}`);
 
 export const getCategories = () => apiRequest<Category[]>("/api/categories");
 export const getCart = () => apiRequest<Cart>("/api/cart");
@@ -86,15 +90,24 @@ export const checkDelivery = (latitude: number, longitude: number) =>
     `/api/addresses/check?lat=${encodeURIComponent(latitude)}&lng=${encodeURIComponent(longitude)}`,
   );
 
-export const placeOrder = (addressId: number, paymentMethod: PaymentMethod) =>
+export const placeOrder = (addressId: number, paymentMethod: PaymentMethod, couponCode?: string) =>
   apiRequest<Order>("/api/orders", {
     method: "POST",
-    body: JSON.stringify({ addressId, paymentMethod }),
+    body: JSON.stringify({ addressId, paymentMethod, couponCode: couponCode?.trim() || undefined }),
   });
 export const getOrders = () => apiRequest<Order[]>("/api/orders");
 export const getOrder = (id: number) => apiRequest<Order>(`/api/orders/${id}`);
 export const cancelOrder = (id: number) =>
   apiRequest<Order>(`/api/orders/${id}/cancel`, { method: "POST" });
+export const reorderOrder = (id: number) =>
+  apiRequest<Cart>(`/api/orders/${id}/reorder`, { method: "POST" });
+
+export const getActiveCoupons = () => apiRequest<Coupon[]>("/api/coupons/active").catch(() => []);
+export const validateCoupon = (code: string, subtotal: number) =>
+  apiRequest<CouponValidation>("/api/coupons/validate", {
+    method: "POST",
+    body: JSON.stringify({ code, subtotal }),
+  });
 
 export const createPayment = (orderId: number) =>
   apiRequest<PaymentSession>(`/api/payments/create/${orderId}`, { method: "POST" });

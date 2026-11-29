@@ -1,7 +1,11 @@
 import { apiRequest } from "../lib/api";
 import type {
+  AdminAnalytics,
   AuthResponse,
   Category,
+  Coupon,
+  CouponInput,
+  CustomerSummary,
   Dashboard,
   Delivery,
   InventoryAnalytics,
@@ -163,3 +167,14 @@ export function getInventoryMovements(productId: number, page = 0, size = 15) {
 
 export const getInventoryAnalytics = () =>
   apiRequest<InventoryAnalytics>("/api/admin/inventory/analytics");
+
+
+export const getAnalytics = () => apiRequest<AdminAnalytics>("/api/admin/analytics");
+export const getCustomers = () => apiRequest<CustomerSummary[]>("/api/admin/customers");
+export const getCoupons = () => apiRequest<Coupon[]>("/api/admin/coupons");
+export const createCoupon = (body: CouponInput) =>
+  apiRequest<Coupon>("/api/admin/coupons", { method: "POST", body: JSON.stringify(body) });
+export const updateCoupon = (id: number, body: CouponInput) =>
+  apiRequest<Coupon>(`/api/admin/coupons/${id}`, { method: "PUT", body: JSON.stringify(body) });
+export const deleteCoupon = (id: number) =>
+  apiRequest<void>(`/api/admin/coupons/${id}`, { method: "DELETE" });

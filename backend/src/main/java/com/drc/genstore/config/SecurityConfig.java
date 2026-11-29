@@ -44,7 +44,7 @@ public class SecurityConfig {
                         "/api/auth/forgot-password",
                         "/api/auth/reset-password").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/payments/webhook").permitAll() // verified by signature
-                .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**", "/api/addresses/check", "/api/store", "/api/media/images/**", "/uploads/**", "/api/recommendations/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**", "/api/addresses/check", "/api/store", "/api/media/images/**", "/uploads/**", "/api/recommendations/**", "/api/coupons/active").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/recommendations/track").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/products/**", "/api/categories/**", "/api/media/images").hasRole("ADMIN")

@@ -20,6 +20,9 @@ public class Product {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
+    @Column(precision = 10, scale = 2)
+    private BigDecimal mrp;
+
     @Column(nullable = false)
     private int stock;
 

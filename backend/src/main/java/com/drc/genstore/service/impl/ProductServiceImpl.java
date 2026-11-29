@@ -63,6 +63,7 @@ public class ProductServiceImpl implements ProductService {
         p.setName(r.name().trim());
         p.setDescription(r.description() == null || r.description().isBlank() ? null : r.description().trim());
         p.setPrice(r.price());
+        p.setMrp(r.mrp() != null && r.mrp().compareTo(r.price()) >= 0 ? r.mrp() : null);
         p.setStock(r.stock());
         p.setImageUrl(r.imageUrl() == null || r.imageUrl().isBlank() ? null : r.imageUrl().trim());
         if (r.reorderLevel() != null) p.setReorderLevel(r.reorderLevel());

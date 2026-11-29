@@ -2,6 +2,8 @@ import { Route, Routes } from "react-router-dom";
 import { AdminLayout } from "./components/AdminLayout";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { CategoriesPage } from "./pages/CategoriesPage";
+import { CouponsPage } from "./pages/CouponsPage";
+import { CustomersPage } from "./pages/CustomersPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 import { InventoryPage } from "./pages/InventoryPage";
@@ -27,6 +29,8 @@ export default function App() {
           <Route path="categories" element={<CategoriesPage />} />
           <Route path="orders" element={<OrdersPage />} />
           <Route path="orders/:orderId" element={<OrderDetailsPage />} />
+          <Route path="coupons" element={<CouponsPage />} />
+          <Route path="customers" element={<CustomersPage />} />
           <Route path="profile" element={<ProfilePage />} />
         </Route>
       </Route>

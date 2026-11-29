@@ -22,6 +22,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   onDecrement,
 }) => {
   const mediaUrl = resolveMediaUrl(product.imageUrl);
+  const discount =
+    product.discountPercent ??
+    (product.mrp && product.mrp > product.price
+      ? Math.round(((product.mrp - product.price) / product.mrp) * 100)
+      : 0);
 
   return (
     <TouchableOpacity
@@ -31,6 +36,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       disabled={!onPress}
     >
       <View style={styles.imageContainer}>
+        {discount > 0 && (
+          <View style={styles.discountBadge}>
+            <Text style={styles.discountText}>{discount}% OFF</Text>
+          </View>
+        )}
         {mediaUrl ? (
           <Image
             source={{ uri: mediaUrl }}
@@ -60,7 +70,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </Text>
 
         <View style={styles.pricingRow}>
-          <Text style={styles.price}>{formatCurrency(product.price)}</Text>
+          <View style={{ flexDirection: "row", alignItems: "baseline", gap: 6 }}>
+            <Text style={styles.price}>{formatCurrency(product.price)}</Text>
+            {product.mrp && product.mrp > product.price ? (
+              <Text style={styles.mrp}>{formatCurrency(product.mrp)}</Text>
+            ) : null}
+          </View>
           {product.inStock && (
             <Text style={styles.stock}>
               {product.stock <= 5 ? `Only ${product.stock} left` : "In stock"}
@@ -191,15 +206,35 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 16,
     fontWeight: "800",
-    color: "#0F1F35",
+    color: "#0B163D",
+  },
+  mrp: {
+    fontSize: 11,
+    color: "#94A3B8",
+    textDecorationLine: "line-through",
+  },
+  discountBadge: {
+    position: "absolute",
+    top: 8,
+    left: 8,
+    zIndex: 2,
+    backgroundColor: "#F59E0B",
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    borderRadius: 6,
+  },
+  discountText: {
+    color: "#0B163D",
+    fontSize: 10,
+    fontWeight: "800",
   },
   stock: {
     fontSize: 11,
-    color: "#059669",
+    color: "#0D9488",
     fontWeight: "600",
   },
   addBtn: {
-    backgroundColor: "#1769E0",
+    backgroundColor: "#14245C",
     borderRadius: 10,
     paddingVertical: 8,
     alignItems: "center",
@@ -222,18 +257,18 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "#EFF6FF",
+    backgroundColor: "#EEF2FF",
     borderRadius: 10,
     paddingHorizontal: 6,
     paddingVertical: 4,
     borderWidth: 1,
-    borderColor: "#BFDBFE",
+    borderColor: "#C7D2FE",
   },
   qtyBtn: {
     width: 28,
     height: 28,
     borderRadius: 6,
-    backgroundColor: "#1769E0",
+    backgroundColor: "#14245C",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -249,6 +284,6 @@ const styles = StyleSheet.create({
   qtyValue: {
     fontSize: 14,
     fontWeight: "800",
-    color: "#1E40AF",
+    color: "#14245C",
   },
 });
