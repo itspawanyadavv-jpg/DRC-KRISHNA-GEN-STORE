@@ -30,8 +30,6 @@ export interface Product {
   name: string;
   description?: string | null;
   price: number;
-  mrp?: number | null;
-  discountPercent?: number;
   stock: number;
   inStock: boolean;
   imageUrl?: string | null;
@@ -204,8 +202,6 @@ export interface Order {
   paymentMethod: PaymentMethod;
   paymentStatus: PaymentStatus;
   subtotal: number;
-  discountAmount?: number;
-  couponCode?: string | null;
   deliveryFee: number;
   total: number;
   customerName: string;
@@ -259,23 +255,4 @@ export interface ApiErrorBody {
   message?: string;
   error?: string;
   fields?: Record<string, string>;
-}
-
-
-export interface Coupon {
-  id: number;
-  code: string;
-  description?: string | null;
-  discountType: "PERCENTAGE" | "FLAT";
-  discountValue: number;
-  minOrderAmount: number;
-  maxDiscountAmount?: number | null;
-  active: boolean;
-}
-
-export interface CouponValidation {
-  valid: boolean;
-  code: string;
-  discountAmount: number;
-  message: string;
 }

@@ -8,7 +8,6 @@ public record ProductRequest(
         @NotBlank String name,
         String description,
         @NotNull @Positive BigDecimal price,
-        @Positive BigDecimal mrp,
         @PositiveOrZero int stock,
         String imageUrl,
         Long categoryId,
@@ -18,6 +17,6 @@ public record ProductRequest(
         String supplierName) {
 
     public ProductRequest(String name, String description, BigDecimal price, int stock, String imageUrl, Long categoryId) {
-        this(name, description, price, null, stock, imageUrl, categoryId, 10, 100, "pcs", null);
+        this(name, description, price, stock, imageUrl, categoryId, 10, 100, "pcs", null);
     }
 }

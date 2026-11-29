@@ -33,8 +33,6 @@ export interface Product {
   name: string;
   description?: string | null;
   price: number;
-  mrp?: number | null;
-  discountPercent?: number;
   stock: number;
   inStock: boolean;
   imageUrl?: string | null;
@@ -55,7 +53,6 @@ export interface ProductInput {
   name: string;
   description?: string | null;
   price: number;
-  mrp?: number | null;
   stock: number;
   imageUrl?: string | null;
   categoryId?: number | null;
@@ -205,52 +202,4 @@ export interface ApiErrorBody {
   message?: string;
   error?: string;
   fields?: Record<string, string>;
-}
-
-
-export interface Coupon {
-  id: number;
-  code: string;
-  description?: string | null;
-  discountType: "PERCENTAGE" | "FLAT";
-  discountValue: number;
-  minOrderAmount: number;
-  maxDiscountAmount?: number | null;
-  active: boolean;
-  validFrom?: string | null;
-  validUntil?: string | null;
-  usageLimit?: number | null;
-  usedCount: number;
-  createdAt: string;
-}
-
-export interface CouponInput {
-  code: string;
-  description?: string | null;
-  discountType: "PERCENTAGE" | "FLAT";
-  discountValue: number;
-  minOrderAmount?: number;
-  maxDiscountAmount?: number | null;
-  active?: boolean;
-  usageLimit?: number | null;
-}
-
-export interface CustomerSummary {
-  id: number;
-  name: string;
-  email: string;
-  phone?: string | null;
-  orderCount: number;
-  totalSpent: number;
-  lastOrderAt?: string | null;
-}
-
-export interface AdminAnalytics {
-  totalRevenue: number;
-  totalOrders: number;
-  totalCustomers: number;
-  averageOrderValue: number;
-  dailySales: Array<{ date: string; revenue: number; orders: number }>;
-  topProducts: Array<{ productId: number; name: string; unitsSold: number; revenue: number }>;
-  statusBreakdown: Record<string, number>;
 }

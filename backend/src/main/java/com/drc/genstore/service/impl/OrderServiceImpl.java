@@ -1,8 +1,6 @@
 package com.drc.genstore.service.impl;
 
 import com.drc.genstore.config.StoreProperties;
-import com.drc.genstore.dto.cart.AddToCartRequest;
-import com.drc.genstore.dto.cart.CartResponse;
 import com.drc.genstore.dto.order.CreateOrderRequest;
 import com.drc.genstore.dto.order.OrderResponse;
 import com.drc.genstore.entity.*;
@@ -16,8 +14,6 @@ import com.drc.genstore.exception.InsufficientStockException;
 import com.drc.genstore.exception.OrderNotFoundException;
 import com.drc.genstore.exception.ProductNotFoundException;
 import com.drc.genstore.repository.*;
-import com.drc.genstore.service.CartService;
-import com.drc.genstore.service.CouponService;
 import com.drc.genstore.service.DeliveryService;
 import com.drc.genstore.service.OrderService;
 import com.drc.genstore.service.PushNotificationService;
@@ -55,17 +51,13 @@ public class OrderServiceImpl implements OrderService {
     private final PushNotificationService notifications;
     private final InventoryMovementRepository movements;
     private final ProductInteractionRepository interactions;
-    private final CouponService coupons;
-    private final CartService cartService;
 
     public OrderServiceImpl(OrderRepository orders, CartRepository carts, AddressRepository addresses,
                             ProductRepository products, PaymentRepository payments,
                             DeliveryService deliveries, StoreProperties store, TransactionTemplate tx,
                             PushNotificationService notifications,
                             InventoryMovementRepository movements,
-                            ProductInteractionRepository interactions,
-                            CouponService coupons,
-                            CartService cartService) {
+                            ProductInteractionRepository interactions) {
         this.orders = orders;
         this.carts = carts;
         this.addresses = addresses;
@@ -77,8 +69,6 @@ public class OrderServiceImpl implements OrderService {
         this.notifications = notifications;
         this.movements = movements;
         this.interactions = interactions;
-        this.coupons = coupons;
-        this.cartService = cartService;
     }
 
     // ---------------- Customer ----------------
@@ -141,18 +131,11 @@ public class OrderServiceImpl implements OrderService {
             throw ApiException.badRequest("Minimum order value is ₹" + store.minOrderValue());
         }
 
-        BigDecimal discount = BigDecimal.ZERO;
-        if (req.couponCode() != null && !req.couponCode().isBlank()) {
-            discount = coupons.applyAndConsume(req.couponCode(), subtotal);
-            order.setCouponCode(req.couponCode().trim().toUpperCase(java.util.Locale.ROOT));
-        }
-        order.setDiscountAmount(discount);
-
         BigDecimal fee = subtotal.compareTo(store.freeDeliveryAbove()) >= 0
                 ? BigDecimal.ZERO : store.deliveryFee();
         order.setSubtotal(subtotal);
         order.setDeliveryFee(fee);
-        order.setTotal(subtotal.subtract(discount).add(fee).max(BigDecimal.ZERO));
+        order.setTotal(subtotal.add(fee));
         // Order and payment are separate: an online order is PLACED with payment PENDING until it is paid.
         order.setStatus(OrderStatus.PLACED);
         order.setPaymentStatus(PaymentStatus.PENDING);
@@ -206,27 +189,6 @@ public class OrderServiceImpl implements OrderService {
                 .filter(x -> x.getUser().getId().equals(user.getId()))
                 .orElseThrow(OrderNotFoundException::new);
         return OrderResponse.from(o);
-    }
-
-    @Override
-    @Transactional
-    public CartResponse reorder(User user, Long id) {
-        Order o = orders.findById(id)
-                .filter(x -> x.getUser().getId().equals(user.getId()))
-                .orElseThrow(OrderNotFoundException::new);
-        int added = 0;
-        for (OrderItem item : o.getItems()) {
-            Product p = item.getProduct();
-            if (p != null && p.isActive() && p.getStock() > 0) {
-                int qty = Math.min(item.getQuantity(), p.getStock());
-                cartService.addItem(user, new AddToCartRequest(p.getId(), qty));
-                added++;
-            }
-        }
-        if (added == 0) {
-            throw ApiException.badRequest("None of the items from this order are currently in stock");
-        }
-        return cartService.getCart(user);
     }
 
     /** Customers can cancel an order while it remains in PLACED status prior to preparation. */

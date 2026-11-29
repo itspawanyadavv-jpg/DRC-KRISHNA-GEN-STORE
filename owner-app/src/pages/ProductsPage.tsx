@@ -48,7 +48,6 @@ const schema = z.object({
   price: z
     .number({ error: "Enter a valid price." })
     .refine((value) => Number.isFinite(value) && value > 0, "Price must be greater than zero."),
-  mrp: z.number().optional().nullable(),
   stock: z
     .number({ error: "Enter stock quantity." })
     .refine((value) => Number.isInteger(value) && value >= 0, "Stock must be a whole number (0 or more)."),
@@ -85,7 +84,6 @@ function ProductEditor({
       name: product?.name ?? "",
       description: product?.description ?? "",
       price: product?.price ?? undefined,
-      mrp: product?.mrp ?? undefined,
       stock: product?.stock ?? 0,
       unit: product?.unit ?? "pcs",
       imageUrl: product?.imageUrl ?? "",
@@ -135,7 +133,6 @@ function ProductEditor({
         name: values.name.trim(),
         description: values.description.trim() || null,
         price: values.price,
-        mrp: values.mrp && Number.isFinite(values.mrp) && values.mrp > values.price ? values.mrp : null,
         stock: values.stock,
         unit: values.unit.trim() || "pcs",
         imageUrl,
@@ -207,7 +204,7 @@ function ProductEditor({
           {errors.name && <span className="field-error">{errors.name.message}</span>}
         </label>
         <label>
-          Selling Price (₹)
+          Price (₹)
           <input
             type="number"
             step="0.01"
@@ -218,18 +215,6 @@ function ProductEditor({
             })}
           />
           {errors.price && <span className="field-error">{errors.price.message}</span>}
-        </label>
-        <label>
-          Original MRP (₹, optional)
-          <input
-            type="number"
-            step="0.01"
-            min="0.01"
-            placeholder="120"
-            {...register("mrp", {
-              setValueAs: (value) => (value === "" || value === null || value === undefined ? null : Number(value)),
-            })}
-          />
         </label>
         <label>
           Stock quantity

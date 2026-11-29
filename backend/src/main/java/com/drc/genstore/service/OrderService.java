@@ -1,6 +1,5 @@
 package com.drc.genstore.service;
 
-import com.drc.genstore.dto.cart.CartResponse;
 import com.drc.genstore.dto.order.CreateOrderRequest;
 import com.drc.genstore.dto.order.OrderResponse;
 import com.drc.genstore.entity.User;
@@ -14,7 +13,6 @@ public interface OrderService {
     List<OrderResponse> myOrders(User user);
     OrderResponse myOrder(User user, Long id);
     OrderResponse cancelMyOrder(User user, Long id);
-    CartResponse reorder(User user, Long id);
 
     List<OrderResponse> allOrders(OrderStatus status);
     OrderResponse adminOrder(Long id);

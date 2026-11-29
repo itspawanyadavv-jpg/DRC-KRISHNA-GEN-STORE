@@ -1,7 +1,5 @@
 package com.drc.genstore.controller;
 
-import com.drc.genstore.dto.admin.AnalyticsResponse;
-import com.drc.genstore.dto.admin.CustomerSummaryResponse;
 import com.drc.genstore.dto.admin.DashboardResponse;
 import com.drc.genstore.dto.order.DeliveryResponse;
 import com.drc.genstore.dto.order.OrderResponse;
@@ -36,16 +34,6 @@ public class AdminController {
     @GetMapping("/dashboard")
     public DashboardResponse dashboard() {
         return dashboard.getDashboard();
-    }
-
-    @GetMapping("/customers")
-    public List<CustomerSummaryResponse> customers() {
-        return dashboard.getCustomers();
-    }
-
-    @GetMapping("/analytics")
-    public AnalyticsResponse analytics() {
-        return dashboard.getAnalytics();
     }
 
     // GET /api/admin/orders?status=PLACED -> Filter orders by fulfillment status

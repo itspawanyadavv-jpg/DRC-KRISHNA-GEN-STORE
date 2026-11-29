@@ -4,7 +4,6 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  TextInput,
   TouchableOpacity,
   Alert,
   Modal,
@@ -15,11 +14,10 @@ import { WebView } from "react-native-webview";
 import { CustomerStackParamList } from "../../navigation/types";
 import { useCart } from "../../context/CartContext";
 import { addressApi } from "../../api/addressApi";
-import { couponApi } from "../../api/couponApi";
 import { orderApi } from "../../api/orderApi";
 import { paymentApi } from "../../api/paymentApi";
 import { storeApi } from "../../api/storeApi";
-import { Address, Coupon, CouponValidation, Order, PaymentMethod, PaymentSession, StoreInfo } from "../../types";
+import { Address, Order, PaymentMethod, PaymentSession, StoreInfo } from "../../types";
 import { Header } from "../../components/Header";
 import { Button } from "../../components/Button";
 import { LoadingState } from "../../components/LoadingState";
@@ -35,11 +33,6 @@ export const CheckoutScreen: React.FC<Props> = ({ navigation }) => {
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("COD");
   const [storeInfo, setStoreInfo] = useState<StoreInfo | null>(null);
-  const [activeCoupons, setActiveCoupons] = useState<Coupon[]>([]);
-  const [couponInput, setCouponInput] = useState("");
-  const [appliedCoupon, setAppliedCoupon] = useState<CouponValidation | null>(null);
-  const [couponFeedback, setCouponFeedback] = useState<string | null>(null);
-  const [applyingCoupon, setApplyingCoupon] = useState(false);
   const [loading, setLoading] = useState(true);
   const [placingOrder, setPlacingOrder] = useState(false);
 
@@ -52,17 +45,15 @@ export const CheckoutScreen: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     async function initCheckout() {
       try {
-        const [addrList, info, couponList] = await Promise.all([
+        const [addrList, info] = await Promise.all([
           addressApi.getAddresses(),
           storeApi.getStoreInfo(),
-          couponApi.getActiveCoupons(),
         ]);
         setAddresses(addrList || []);
         if (addrList && addrList.length > 0) {
           setSelectedAddress(addrList[0]);
         }
         setStoreInfo(info);
-        setActiveCoupons(couponList || []);
       } catch (e: any) {
         Alert.alert("Checkout Error", e.message || "Failed to load checkout details.");
       } finally {
@@ -80,31 +71,7 @@ export const CheckoutScreen: React.FC<Props> = ({ navigation }) => {
   const minOrder = storeInfo?.minOrderValue ?? 100;
   const isFreeDelivery = subtotal >= freeThreshold;
   const deliveryFee = items.length === 0 ? 0 : isFreeDelivery ? 0 : standardFee;
-  const discount = appliedCoupon?.valid ? appliedCoupon.discountAmount : 0;
-  const grandTotal = Math.max(0, subtotal - discount + deliveryFee);
-
-  const handleApplyCoupon = async (override?: string) => {
-    const code = (override ?? couponInput).trim().toUpperCase();
-    if (!code) return;
-    setApplyingCoupon(true);
-    setCouponFeedback(null);
-    try {
-      const res = await couponApi.validateCoupon(code, subtotal);
-      if (res.valid) {
-        setAppliedCoupon(res);
-        setCouponInput(res.code);
-        setCouponFeedback(res.message);
-      } else {
-        setAppliedCoupon(null);
-        setCouponFeedback(res.message);
-      }
-    } catch (e: any) {
-      setAppliedCoupon(null);
-      setCouponFeedback(e.message || "Could not validate coupon");
-    } finally {
-      setApplyingCoupon(false);
-    }
-  };
+  const grandTotal = subtotal + deliveryFee;
 
   const handlePlaceOrder = async () => {
     if (!selectedAddress) {
@@ -135,11 +102,7 @@ export const CheckoutScreen: React.FC<Props> = ({ navigation }) => {
       }
 
       // 2. Place order on backend
-      const placedOrder = await orderApi.placeOrder(
-        selectedAddress.id,
-        paymentMethod,
-        appliedCoupon?.valid ? appliedCoupon.code : undefined
-      );
+      const placedOrder = await orderApi.placeOrder(selectedAddress.id, paymentMethod);
 
       // Refresh cart state since items are ordered
       await refreshCart();
@@ -368,90 +331,6 @@ export const CheckoutScreen: React.FC<Props> = ({ navigation }) => {
           </View>
         </View>
 
-        {/* Promo Coupons */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>🎟️ Promo Coupons & Offers</Text>
-          <View style={styles.itemsCard}>
-            <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
-              <TextInput
-                value={couponInput}
-                onChangeText={(t) => setCouponInput(t.toUpperCase())}
-                placeholder="Enter code (e.g. FRESH10)"
-                editable={!appliedCoupon?.valid}
-                style={{
-                  flex: 1,
-                  borderWidth: 1,
-                  borderColor: "#E2E8F0",
-                  borderRadius: 10,
-                  paddingHorizontal: 12,
-                  paddingVertical: 10,
-                  fontWeight: "700",
-                  color: "#0F172A",
-                  backgroundColor: "#F8FAFC",
-                }}
-              />
-              {appliedCoupon?.valid ? (
-                <TouchableOpacity
-                  onPress={() => {
-                    setAppliedCoupon(null);
-                    setCouponInput("");
-                    setCouponFeedback(null);
-                  }}
-                  style={{ paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10, backgroundColor: "#FEE2E2" }}
-                >
-                  <Text style={{ color: "#DC2626", fontWeight: "700" }}>Remove</Text>
-                </TouchableOpacity>
-              ) : (
-                <TouchableOpacity
-                  onPress={() => handleApplyCoupon()}
-                  disabled={applyingCoupon || !couponInput.trim()}
-                  style={{ paddingHorizontal: 16, paddingVertical: 10, borderRadius: 10, backgroundColor: "#14245C" }}
-                >
-                  <Text style={{ color: "#FFFFFF", fontWeight: "700" }}>
-                    {applyingCoupon ? "..." : "Apply"}
-                  </Text>
-                </TouchableOpacity>
-              )}
-            </View>
-            {couponFeedback ? (
-              <Text
-                style={{
-                  marginTop: 8,
-                  fontSize: 12,
-                  fontWeight: "600",
-                  color: appliedCoupon?.valid ? "#0D9488" : "#DC2626",
-                }}
-              >
-                {couponFeedback}
-              </Text>
-            ) : null}
-            {activeCoupons.length > 0 && !appliedCoupon?.valid && (
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 10 }}>
-                {activeCoupons.slice(0, 4).map((c) => (
-                  <TouchableOpacity
-                    key={c.id}
-                    onPress={() => handleApplyCoupon(c.code)}
-                    style={{
-                      marginRight: 8,
-                      paddingHorizontal: 12,
-                      paddingVertical: 6,
-                      borderRadius: 8,
-                      borderWidth: 1,
-                      borderStyle: "dashed",
-                      borderColor: "#14245C",
-                      backgroundColor: "#EEF2FF",
-                    }}
-                  >
-                    <Text style={{ fontSize: 12, fontWeight: "800", color: "#14245C" }}>
-                      {c.code} · {c.discountType === "PERCENTAGE" ? `${c.discountValue}% OFF` : `${formatCurrency(c.discountValue)} OFF`}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </ScrollView>
-            )}
-          </View>
-        </View>
-
         {/* Order Items Preview */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>🛒 Order Summary ({items.length} items)</Text>
@@ -472,16 +351,6 @@ export const CheckoutScreen: React.FC<Props> = ({ navigation }) => {
               <Text style={styles.summaryLabel}>Subtotal</Text>
               <Text style={styles.summaryValue}>{formatCurrency(subtotal)}</Text>
             </View>
-            {discount > 0 && (
-              <View style={styles.summaryRow}>
-                <Text style={[styles.summaryLabel, { color: "#0D9488", fontWeight: "700" }]}>
-                  Coupon ({appliedCoupon?.code})
-                </Text>
-                <Text style={[styles.summaryValue, { color: "#0D9488", fontWeight: "700" }]}>
-                  -{formatCurrency(discount)}
-                </Text>
-              </View>
-            )}
             <View style={styles.summaryRow}>
               <Text style={styles.summaryLabel}>Delivery Fee</Text>
               <Text

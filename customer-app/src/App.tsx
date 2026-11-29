@@ -10,23 +10,19 @@ import { LoginPage } from "./pages/LoginPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { OrderDetailsPage } from "./pages/OrderDetailsPage";
 import { OrdersPage } from "./pages/OrdersPage";
-import { ProductDetailsPage } from "./pages/ProductDetailsPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { ResetPasswordPage } from "./pages/ResetPasswordPage";
-import { PrivacyPage } from "./pages/PrivacyPage";
 
 export default function App() {
   return (
     <Routes>
       <Route element={<StorefrontLayout />}>
         <Route index element={<HomePage />} />
-        <Route path="products/:productId" element={<ProductDetailsPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
         <Route path="forgot-password" element={<ForgotPasswordPage />} />
         <Route path="reset-password" element={<ResetPasswordPage />} />
-        <Route path="privacy" element={<PrivacyPage />} />
 
         <Route element={<ProtectedRoute />}>
           <Route path="cart" element={<CartPage />} />
