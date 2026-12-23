@@ -25,11 +25,23 @@ export interface Category {
 export type StockStatus = "HEALTHY" | "LOW_STOCK" | "OUT_OF_STOCK" | "OVERSTOCKED";
 export type StockMovementType = "STOCK_IN" | "STOCK_OUT" | "SALE" | "RETURN" | "ADJUSTMENT" | "DAMAGED" | "CANCELLED_ORDER";
 
+export interface ProductVariant {
+  id: number;
+  label: string;
+  price: number;
+  mrp?: number | null;
+  discountPercent?: number;
+  stock: number;
+  inStock: boolean;
+}
+
 export interface Product {
   id: number;
   name: string;
   description?: string | null;
   price: number;
+  mrp?: number | null;
+  discountPercent?: number;
   stock: number;
   inStock: boolean;
   imageUrl?: string | null;
@@ -44,6 +56,7 @@ export interface Product {
   availableQuantity?: number;
   lastRestockedAt?: string | null;
   lastStockMovementAt?: string | null;
+  variants?: ProductVariant[];
 }
 
 export interface ProductInput {
@@ -155,6 +168,8 @@ export interface PageResponse<T> {
 export interface CartItem {
   itemId: number;
   productId: number;
+  variantId?: number | null;
+  variantLabel?: string | null;
   name: string;
   price: number;
   quantity: number;
@@ -249,6 +264,10 @@ export interface StoreInfo {
   minOrderValue: number;
   deliveryFee: number;
   freeDeliveryAbove: number;
+  openTime?: string;
+  closeTime?: string;
+  isOpenNow?: boolean;
+  whatsappPhone?: string;
 }
 
 export interface ApiErrorBody {

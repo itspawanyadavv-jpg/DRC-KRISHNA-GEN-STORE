@@ -1,5 +1,6 @@
 package com.drc.genstore.controller;
 
+import com.drc.genstore.dto.cart.CartResponse;
 import com.drc.genstore.dto.order.CreateOrderRequest;
 import com.drc.genstore.dto.order.OrderResponse;
 import com.drc.genstore.entity.User;
@@ -39,5 +40,10 @@ public class OrderController {
     @PostMapping("/{id}/cancel")
     public OrderResponse cancel(@AuthenticationPrincipal User user, @PathVariable Long id) {
         return service.cancelMyOrder(user, id);
+    }
+
+    @PostMapping("/{id}/reorder")
+    public CartResponse reorder(@AuthenticationPrincipal User user, @PathVariable Long id) {
+        return service.reorder(user, id);
     }
 }

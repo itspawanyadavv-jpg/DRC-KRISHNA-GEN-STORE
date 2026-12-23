@@ -1,5 +1,5 @@
 import { apiRequest } from "./client";
-import { Order, PaymentMethod } from "../types";
+import { Cart, Order, PaymentMethod } from "../types";
 
 export const orderApi = {
   placeOrder: (addressId: number, paymentMethod: PaymentMethod) =>
@@ -14,6 +14,11 @@ export const orderApi = {
 
   cancelMyOrder: (id: number) =>
     apiRequest<Order>(`/api/orders/${id}/cancel`, {
+      method: "POST",
+    }),
+
+  reorder: (id: number) =>
+    apiRequest<Cart>(`/api/orders/${id}/reorder`, {
       method: "POST",
     }),
 };

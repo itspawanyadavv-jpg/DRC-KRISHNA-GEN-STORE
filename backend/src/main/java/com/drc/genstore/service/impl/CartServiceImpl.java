@@ -5,29 +5,35 @@ import com.drc.genstore.dto.cart.CartResponse;
 import com.drc.genstore.entity.Cart;
 import com.drc.genstore.entity.CartItem;
 import com.drc.genstore.entity.Product;
+import com.drc.genstore.entity.ProductVariant;
 import com.drc.genstore.entity.User;
 import com.drc.genstore.exception.ApiException;
 import com.drc.genstore.exception.ProductNotFoundException;
 import com.drc.genstore.repository.CartRepository;
 import com.drc.genstore.repository.ProductRepository;
+import com.drc.genstore.repository.ProductVariantRepository;
 import com.drc.genstore.service.CartService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class CartServiceImpl implements CartService {
 
     private final CartRepository carts;
     private final ProductRepository products;
+    private final ProductVariantRepository variants;
     private final com.drc.genstore.repository.ProductInteractionRepository interactions;
 
     public CartServiceImpl(CartRepository carts, ProductRepository products,
+                           ProductVariantRepository variants,
                            com.drc.genstore.repository.ProductInteractionRepository interactions) {
         this.carts = carts;
         this.products = products;
+        this.variants = variants;
         this.interactions = interactions;
     }
 
@@ -45,18 +51,32 @@ public class CartServiceImpl implements CartService {
                 .filter(Product::isActive)
                 .orElseThrow(ProductNotFoundException::new);
 
+        ProductVariant variant = null;
+        if (r.variantId() != null) {
+            variant = variants.findById(r.variantId())
+                    .filter(v -> v.isActive() && v.getProduct().getId().equals(p.getId()))
+                    .orElseThrow(() -> ApiException.badRequest("Selected pack option is unavailable"));
+        }
+
+        final Long targetVariantId = variant == null ? null : variant.getId();
         CartItem item = cart.getItems().stream()
-                .filter(i -> i.getProduct().getId().equals(r.productId()))
+                .filter(i -> i.getProduct().getId().equals(r.productId())
+                        && Objects.equals(i.getVariantId(), targetVariantId))
                 .findFirst().orElse(null);
 
+        int maxStock = variant != null ? variant.getStock() : p.getStock();
+        String itemName = variant != null ? p.getName() + " (" + variant.getLabel() + ")" : p.getName();
+
         int newQty = (item == null ? 0 : item.getQuantity()) + r.quantity();
-        if (newQty > p.getStock()) {
-            throw ApiException.badRequest("Only " + p.getStock() + " of " + p.getName() + " available");
+        if (newQty > maxStock) {
+            throw ApiException.badRequest("Only " + maxStock + " of " + itemName + " available");
         }
         if (item == null) {
             item = new CartItem();
             item.setCart(cart);
             item.setProduct(p);
+            item.setVariantId(targetVariantId);
+            item.setVariantLabel(variant == null ? null : variant.getLabel());
             cart.getItems().add(item);
         }
         item.setQuantity(newQty);
@@ -76,8 +96,11 @@ public class CartServiceImpl implements CartService {
         if (quantity == 0) {
             cart.getItems().remove(item);
         } else {
-            if (quantity > item.getProduct().getStock()) {
-                throw ApiException.badRequest("Only " + item.getProduct().getStock() + " available");
+            int maxStock = item.getVariantId() != null
+                    ? variants.findById(item.getVariantId()).map(ProductVariant::getStock).orElse(0)
+                    : item.getProduct().getStock();
+            if (quantity > maxStock) {
+                throw ApiException.badRequest("Only " + maxStock + " available");
             }
             item.setQuantity(quantity);
         }
@@ -102,9 +125,14 @@ public class CartServiceImpl implements CartService {
 
     private CartResponse toResponse(Cart cart) {
         List<CartResponse.Item> items = cart.getItems().stream().map(i -> {
-            BigDecimal line = i.getProduct().getPrice().multiply(BigDecimal.valueOf(i.getQuantity()));
-            return new CartResponse.Item(i.getId(), i.getProduct().getId(), i.getProduct().getName(),
-                    i.getProduct().getPrice(), i.getQuantity(), line, i.getProduct().getStock());
+            Product p = i.getProduct();
+            ProductVariant v = i.getVariantId() == null ? null : variants.findById(i.getVariantId()).orElse(null);
+            BigDecimal unitPrice = v != null ? v.getPrice() : p.getPrice();
+            int avail = v != null ? v.getStock() : p.getStock();
+            String displayName = v != null ? p.getName() + " (" + v.getLabel() + ")" : p.getName();
+            BigDecimal line = unitPrice.multiply(BigDecimal.valueOf(i.getQuantity()));
+            return new CartResponse.Item(i.getId(), p.getId(), i.getVariantId(), i.getVariantLabel(),
+                    displayName, unitPrice, i.getQuantity(), line, avail);
         }).toList();
         BigDecimal total = items.stream().map(CartResponse.Item::lineTotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);

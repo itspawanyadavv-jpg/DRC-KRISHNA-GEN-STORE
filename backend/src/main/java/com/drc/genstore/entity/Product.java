@@ -20,6 +20,9 @@ public class Product {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
+    @Column(precision = 10, scale = 2)
+    private BigDecimal mrp;
+
     @Column(nullable = false)
     private int stock;
 
@@ -48,6 +51,10 @@ public class Product {
     private java.time.LocalDateTime lastRestockedAt;
 
     private java.time.LocalDateTime lastStockMovementAt;
+
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("price ASC")
+    private java.util.List<ProductVariant> variants = new java.util.ArrayList<>();
 
     public int getAvailableQuantity() {
         return Math.max(0, stock - reservedQuantity);

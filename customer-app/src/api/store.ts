@@ -49,22 +49,24 @@ export const authApi = {
     }),
 };
 
-export function getProducts(filters: { q?: string; categoryId?: number; page?: number } = {}) {
+export function getProducts(filters: { q?: string; categoryId?: number; page?: number; size?: number } = {}) {
   const parameters = new URLSearchParams({
     page: String(filters.page ?? 0),
-    size: "12",
+    size: String(filters.size ?? 12),
   });
   if (filters.q?.trim()) parameters.set("q", filters.q.trim());
   if (filters.categoryId) parameters.set("categoryId", String(filters.categoryId));
   return apiRequest<PageResponse<Product>>(`/api/products?${parameters}`);
 }
 
+export const getProduct = (id: number) => apiRequest<Product>(`/api/products/${id}`);
+
 export const getCategories = () => apiRequest<Category[]>("/api/categories");
 export const getCart = () => apiRequest<Cart>("/api/cart");
-export const addToCart = (productId: number, quantity = 1) =>
+export const addToCart = (productId: number, quantity = 1, variantId?: number) =>
   apiRequest<Cart>("/api/cart/items", {
     method: "POST",
-    body: JSON.stringify({ productId, quantity }),
+    body: JSON.stringify({ productId, quantity, variantId }),
   });
 export const updateCartItem = (itemId: number, quantity: number) =>
   apiRequest<Cart>(`/api/cart/items/${itemId}`, {
@@ -95,6 +97,14 @@ export const getOrders = () => apiRequest<Order[]>("/api/orders");
 export const getOrder = (id: number) => apiRequest<Order>(`/api/orders/${id}`);
 export const cancelOrder = (id: number) =>
   apiRequest<Order>(`/api/orders/${id}/cancel`, { method: "POST" });
+export const reorderOrder = (id: number) =>
+  apiRequest<Cart>(`/api/orders/${id}/reorder`, { method: "POST" });
+
+export const getFavorites = () => apiRequest<Product[]>("/api/favorites");
+export const addFavorite = (productId: number) =>
+  apiRequest<Product[]>(`/api/favorites/${productId}`, { method: "POST" });
+export const removeFavorite = (productId: number) =>
+  apiRequest<Product[]>(`/api/favorites/${productId}`, { method: "DELETE" });
 
 export const createPayment = (orderId: number) =>
   apiRequest<PaymentSession>(`/api/payments/create/${orderId}`, { method: "POST" });

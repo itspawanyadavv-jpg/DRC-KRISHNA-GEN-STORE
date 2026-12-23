@@ -9,6 +9,7 @@ import {
   RefreshControl,
   TouchableOpacity,
   Alert,
+  Linking,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
@@ -17,6 +18,7 @@ import { CustomerStackParamList } from "../../navigation/types";
 import { productApi } from "../../api/productApi";
 import { categoryApi } from "../../api/categoryApi";
 import { storeApi } from "../../api/storeApi";
+import { favoriteApi } from "../../api/favoriteApi";
 import { Category, Product, ProductRecommendation, StoreInfo } from "../../types";
 import { recommendationApi } from "../../api/recommendationApi";
 import { useCart } from "../../context/CartContext";
@@ -42,6 +44,7 @@ export const HomeScreen: React.FC = () => {
   const [recommendations, setRecommendations] = useState<ProductRecommendation[]>([]);
   const [buyAgain, setBuyAgain] = useState<ProductRecommendation[]>([]);
   const [storeInfo, setStoreInfo] = useState<StoreInfo | null>(null);
+  const [favoriteIds, setFavoriteIds] = useState<Set<number>>(new Set());
   const [selectedCategory, setSelectedCategory] = useState<number | undefined>(undefined);
   const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
@@ -49,7 +52,7 @@ export const HomeScreen: React.FC = () => {
 
   const loadData = useCallback(async () => {
     try {
-      const [prodRes, cats, info, recs, buyAgainRes] = await Promise.all([
+      const [prodRes, cats, info, recs, buyAgainRes, favRes] = await Promise.all([
         productApi.getProducts({
           categoryId: selectedCategory,
           q: searchQuery.trim() || undefined,
@@ -59,12 +62,14 @@ export const HomeScreen: React.FC = () => {
         storeApi.getStoreInfo(),
         recommendationApi.getPersonalizedRecommendations(6).catch(() => []),
         user ? recommendationApi.getBuyAgain(6).catch(() => []) : Promise.resolve([]),
+        user ? favoriteApi.getFavorites().catch(() => []) : Promise.resolve([]),
       ]);
       setProducts(prodRes.content || []);
       setCategories(cats || []);
       setStoreInfo(info);
       setRecommendations(recs || []);
       setBuyAgain(buyAgainRes || []);
+      setFavoriteIds(new Set((favRes || []).map((f) => f.id)));
     } catch (error: any) {
       console.warn("Failed to load store catalog:", error);
     } finally {
@@ -83,31 +88,52 @@ export const HomeScreen: React.FC = () => {
   };
 
   const getCartQuantity = (productId: number) => {
-    const item = cart?.items?.find((i) => i.productId === productId);
-    return item ? item.quantity : 0;
+    return (cart?.items || [])
+      .filter((i) => i.productId === productId)
+      .reduce((sum, i) => sum + i.quantity, 0);
   };
 
-  const handleAddToCart = async (product: Product) => {
+  const handleToggleFavorite = async (productId: number) => {
+    if (!user) return;
     try {
-      await addToCart(product.id, 1);
+      const isFav = favoriteIds.has(productId);
+      const updated = isFav
+        ? await favoriteApi.removeFavorite(productId)
+        : await favoriteApi.addFavorite(productId);
+      setFavoriteIds(new Set(updated.map((f) => f.id)));
+    } catch (e: any) {
+      Alert.alert("Monthly List", e.message || "Could not update favorite.");
+    }
+  };
+
+  const handleAddToCart = async (product: Product, variantId?: number) => {
+    try {
+      await addToCart(product.id, 1, variantId);
     } catch (e: any) {
       Alert.alert("Unable to add to cart", e.message || "Failed to add item.");
     }
   };
 
-  const handleIncrement = async (product: Product) => {
-    const item = cart?.items?.find((i) => i.productId === product.id);
+  const handleIncrement = async (product: Product, variantId?: number) => {
+    const item = cart?.items?.find(
+      (i) => i.productId === product.id && (i.variantId ?? undefined) === variantId
+    );
     if (item) {
       try {
         await updateQuantity(item.itemId, item.quantity + 1);
       } catch (e: any) {
         Alert.alert("Quantity Error", e.message);
       }
+    } else {
+      await handleAddToCart(product, variantId);
     }
   };
 
-  const handleDecrement = async (product: Product) => {
-    const item = cart?.items?.find((i) => i.productId === product.id);
+  const handleDecrement = async (product: Product, variantId?: number) => {
+    const item =
+      cart?.items?.find(
+        (i) => i.productId === product.id && (i.variantId ?? undefined) === variantId
+      ) || cart?.items?.find((i) => i.productId === product.id);
     if (item) {
       try {
         await updateQuantity(item.itemId, item.quantity - 1);
@@ -178,14 +204,32 @@ export const HomeScreen: React.FC = () => {
               {/* Delivery info announcement */}
               {storeInfo && (
                 <View style={styles.storeInfoBanner}>
-                  <Text style={styles.bannerEmoji}>⚡</Text>
+                  <Text style={styles.bannerEmoji}>{storeInfo.isOpenNow === false ? "🕒" : "⚡"}</Text>
                   <View style={styles.bannerText}>
                     <Text style={styles.bannerTitle}>
-                      Free Delivery on orders above {formatCurrency(storeInfo.freeDeliveryAbove)}!
+                      {storeInfo.isOpenNow === false
+                        ? `Store Closed • Opens ${storeInfo.openTime ?? "07:00"}`
+                        : `Open Now (${storeInfo.openTime ?? "07:00"} – ${storeInfo.closeTime ?? "22:00"})`}
                     </Text>
                     <Text style={styles.bannerSubtitle}>
-                      Delivering within {storeInfo.deliveryRadiusKm} km radius • Min order {formatCurrency(storeInfo.minOrderValue)}
+                      Free delivery above {formatCurrency(storeInfo.freeDeliveryAbove)} • Within {storeInfo.deliveryRadiusKm} km
                     </Text>
+                    {storeInfo.whatsappPhone ? (
+                      <TouchableOpacity
+                        onPress={() =>
+                          Linking.openURL(
+                            `https://wa.me/${storeInfo.whatsappPhone!.replace(/\D/g, "")}?text=${encodeURIComponent(
+                              "Hello DRC Krishna Gen Store, I need help with an order."
+                            )}`
+                          )
+                        }
+                        style={{ marginTop: 4 }}
+                      >
+                        <Text style={{ color: "#15803D", fontWeight: "700", fontSize: 12 }}>
+                          💬 Chat on WhatsApp Support →
+                        </Text>
+                      </TouchableOpacity>
+                    ) : null}
                   </View>
                 </View>
               )}
@@ -228,7 +272,7 @@ export const HomeScreen: React.FC = () => {
                           </View>
                           <View style={styles.recImageWrapper}>
                             {mediaUrl ? (
-                              <Image source={{ uri: mediaUrl }} style={styles.recImage} resizeMode="cover" />
+                              <Image source={{ uri: mediaUrl }} style={styles.recImage} resizeMode="contain" />
                             ) : (
                               <Text style={{ fontSize: 28 }}>🛒</Text>
                             )}
@@ -291,7 +335,7 @@ export const HomeScreen: React.FC = () => {
                           </View>
                           <View style={styles.recImageWrapper}>
                             {mediaUrl ? (
-                              <Image source={{ uri: mediaUrl }} style={styles.recImage} resizeMode="cover" />
+                              <Image source={{ uri: mediaUrl }} style={styles.recImage} resizeMode="contain" />
                             ) : (
                               <Text style={{ fontSize: 28 }}>🛒</Text>
                             )}
@@ -370,10 +414,12 @@ export const HomeScreen: React.FC = () => {
             <ProductCard
               product={item}
               quantityInCart={getCartQuantity(item.id)}
+              isFavorite={favoriteIds.has(item.id)}
               onPress={() => navigation.navigate("ProductDetails", { product: item })}
-              onAddToCart={() => handleAddToCart(item)}
-              onIncrement={() => handleIncrement(item)}
-              onDecrement={() => handleDecrement(item)}
+              onAddToCart={(variantId) => handleAddToCart(item, variantId)}
+              onIncrement={(variantId) => handleIncrement(item, variantId)}
+              onDecrement={(variantId) => handleDecrement(item, variantId)}
+              onToggleFavorite={user ? () => handleToggleFavorite(item.id) : undefined}
             />
           )}
         />

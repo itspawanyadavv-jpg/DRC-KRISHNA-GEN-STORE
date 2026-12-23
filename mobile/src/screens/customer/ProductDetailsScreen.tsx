@@ -180,7 +180,7 @@ export const ProductDetailsScreen: React.FC<Props> = ({ navigation, route }) => 
                   >
                     <View style={styles.recImageWrap}>
                       {imgUrl ? (
-                        <Image source={{ uri: imgUrl }} style={styles.recImg} resizeMode="cover" />
+                        <Image source={{ uri: imgUrl }} style={styles.recImg} resizeMode="contain" />
                       ) : (
                         <Text style={{ fontSize: 24 }}>🛒</Text>
                       )}
@@ -238,7 +238,7 @@ export const ProductDetailsScreen: React.FC<Props> = ({ navigation, route }) => 
                   >
                     <View style={styles.recImageWrap}>
                       {imgUrl ? (
-                        <Image source={{ uri: imgUrl }} style={styles.recImg} resizeMode="cover" />
+                        <Image source={{ uri: imgUrl }} style={styles.recImg} resizeMode="contain" />
                       ) : (
                         <Text style={{ fontSize: 24 }}>🛒</Text>
                       )}

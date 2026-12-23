@@ -220,7 +220,7 @@ export const CartScreen: React.FC = () => {
                         <View key={`cart-fbt-${item.productId}`} style={styles.fbtCard}>
                           <View style={styles.fbtImageWrapper}>
                             {imgUrl ? (
-                              <Image source={{ uri: imgUrl }} style={styles.fbtImage} resizeMode="cover" />
+                              <Image source={{ uri: imgUrl }} style={styles.fbtImage} resizeMode="contain" />
                             ) : (
                               <Text style={{ fontSize: 24 }}>🛒</Text>
                             )}

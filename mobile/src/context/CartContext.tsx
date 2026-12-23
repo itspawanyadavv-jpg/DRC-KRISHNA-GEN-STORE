@@ -8,7 +8,7 @@ interface CartContextType {
   itemCount: number;
   isLoading: boolean;
   refreshCart: () => Promise<void>;
-  addToCart: (productId: number, quantity?: number) => Promise<void>;
+  addToCart: (productId: number, quantity?: number, variantId?: number) => Promise<void>;
   updateQuantity: (itemId: number, quantity: number) => Promise<void>;
   clearCart: () => Promise<void>;
 }
@@ -46,8 +46,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [isCustomerMode]);
 
-  async function addToCart(productId: number, quantity = 1) {
-    const updated = await cartApi.addToCart(productId, quantity);
+  async function addToCart(productId: number, quantity = 1, variantId?: number) {
+    const updated = await cartApi.addToCart(productId, quantity, variantId);
     setCart(updated);
   }
 

@@ -223,7 +223,7 @@ export const OwnerProductsScreen: React.FC = () => {
                     <Image
                       source={{ uri: mediaUrl }}
                       style={styles.image}
-                      resizeMode="cover"
+                      resizeMode="contain"
                     />
                   ) : (
                     <Text style={styles.placeholderEmoji}>📦</Text>

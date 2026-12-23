@@ -4,10 +4,10 @@ import { Cart } from "../types";
 export const cartApi = {
   getCart: () => apiRequest<Cart>("/api/cart"),
 
-  addToCart: (productId: number, quantity = 1) =>
+  addToCart: (productId: number, quantity = 1, variantId?: number) =>
     apiRequest<Cart>("/api/cart/items", {
       method: "POST",
-      body: JSON.stringify({ productId, quantity }),
+      body: JSON.stringify({ productId, quantity, variantId }),
     }),
 
   updateCartItem: (itemId: number, quantity: number) =>

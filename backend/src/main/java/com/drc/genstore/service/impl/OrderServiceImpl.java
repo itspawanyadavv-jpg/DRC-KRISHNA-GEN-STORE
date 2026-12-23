@@ -1,6 +1,8 @@
 package com.drc.genstore.service.impl;
 
 import com.drc.genstore.config.StoreProperties;
+import com.drc.genstore.dto.cart.AddToCartRequest;
+import com.drc.genstore.dto.cart.CartResponse;
 import com.drc.genstore.dto.order.CreateOrderRequest;
 import com.drc.genstore.dto.order.OrderResponse;
 import com.drc.genstore.entity.*;
@@ -14,6 +16,7 @@ import com.drc.genstore.exception.InsufficientStockException;
 import com.drc.genstore.exception.OrderNotFoundException;
 import com.drc.genstore.exception.ProductNotFoundException;
 import com.drc.genstore.repository.*;
+import com.drc.genstore.service.CartService;
 import com.drc.genstore.service.DeliveryService;
 import com.drc.genstore.service.OrderService;
 import com.drc.genstore.service.PushNotificationService;
@@ -51,13 +54,17 @@ public class OrderServiceImpl implements OrderService {
     private final PushNotificationService notifications;
     private final InventoryMovementRepository movements;
     private final ProductInteractionRepository interactions;
+    private final ProductVariantRepository variants;
+    private final CartService cartService;
 
     public OrderServiceImpl(OrderRepository orders, CartRepository carts, AddressRepository addresses,
                             ProductRepository products, PaymentRepository payments,
                             DeliveryService deliveries, StoreProperties store, TransactionTemplate tx,
                             PushNotificationService notifications,
                             InventoryMovementRepository movements,
-                            ProductInteractionRepository interactions) {
+                            ProductInteractionRepository interactions,
+                            ProductVariantRepository variants,
+                            CartService cartService) {
         this.orders = orders;
         this.carts = carts;
         this.addresses = addresses;
@@ -69,6 +76,8 @@ public class OrderServiceImpl implements OrderService {
         this.notifications = notifications;
         this.movements = movements;
         this.interactions = interactions;
+        this.variants = variants;
+        this.cartService = cartService;
     }
 
     // ---------------- Customer ----------------
@@ -110,21 +119,34 @@ public class OrderServiceImpl implements OrderService {
             // 1. lock the product row  2. read current stock  3. check  4. deduct
             Product p = products.findByIdForUpdate(ci.getProduct().getId())
                     .orElseThrow(ProductNotFoundException::new);
-            if (!p.isActive() || p.getStock() < ci.getQuantity()) {
-                throw new InsufficientStockException(p.getName(), p.isActive() ? p.getStock() : 0);
+            BigDecimal itemPrice = p.getPrice();
+            String itemName = p.getName();
+            if (ci.getVariantId() != null) {
+                ProductVariant v = variants.findByIdForUpdate(ci.getVariantId())
+                        .orElseThrow(() -> ApiException.badRequest("Selected pack option no longer exists"));
+                if (!p.isActive() || !v.isActive() || v.getStock() < ci.getQuantity()) {
+                    throw new InsufficientStockException(p.getName() + " (" + v.getLabel() + ")", v.isActive() ? v.getStock() : 0);
+                }
+                v.setStock(v.getStock() - ci.getQuantity());
+                itemPrice = v.getPrice();
+                itemName = p.getName() + " (" + v.getLabel() + ")";
+            } else {
+                if (!p.isActive() || p.getStock() < ci.getQuantity()) {
+                    throw new InsufficientStockException(p.getName(), p.isActive() ? p.getStock() : 0);
+                }
+                p.setStock(p.getStock() - ci.getQuantity());
             }
-            p.setStock(p.getStock() - ci.getQuantity());
             p.setLastStockMovementAt(LocalDateTime.now());
 
             OrderItem oi = new OrderItem();
             oi.setOrder(order);
             oi.setProduct(p);
-            oi.setProductName(p.getName());
-            oi.setPrice(p.getPrice());
+            oi.setProductName(itemName);
+            oi.setPrice(itemPrice);
             oi.setQuantity(ci.getQuantity());
             order.getItems().add(oi);
 
-            subtotal = subtotal.add(p.getPrice().multiply(BigDecimal.valueOf(ci.getQuantity())));
+            subtotal = subtotal.add(itemPrice.multiply(BigDecimal.valueOf(ci.getQuantity())));
         }
 
         if (subtotal.compareTo(store.minOrderValue()) < 0) {
@@ -189,6 +211,27 @@ public class OrderServiceImpl implements OrderService {
                 .filter(x -> x.getUser().getId().equals(user.getId()))
                 .orElseThrow(OrderNotFoundException::new);
         return OrderResponse.from(o);
+    }
+
+    @Override
+    @Transactional
+    public CartResponse reorder(User user, Long id) {
+        Order o = orders.findById(id)
+                .filter(x -> x.getUser().getId().equals(user.getId()))
+                .orElseThrow(OrderNotFoundException::new);
+        int added = 0;
+        for (OrderItem item : o.getItems()) {
+            Product p = item.getProduct();
+            if (p != null && p.isActive() && p.getStock() > 0) {
+                int qty = Math.min(item.getQuantity(), p.getStock());
+                cartService.addItem(user, new AddToCartRequest(p.getId(), qty));
+                added++;
+            }
+        }
+        if (added == 0) {
+            throw ApiException.badRequest("None of the items from this order are currently in stock");
+        }
+        return cartService.getCart(user);
     }
 
     /** Customers can cancel an order while it remains in PLACED status prior to preparation. */

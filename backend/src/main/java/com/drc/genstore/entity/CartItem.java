@@ -17,5 +17,10 @@ public class CartItem {
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Product product;
 
+    private Long variantId;
+
+    @Column(length = 60)
+    private String variantLabel;
+
     private int quantity;
 }

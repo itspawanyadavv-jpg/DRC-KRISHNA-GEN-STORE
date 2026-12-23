@@ -15,11 +15,23 @@ export interface Category {
   name: string;
 }
 
+export interface ProductVariant {
+  id: number;
+  label: string;
+  price: number;
+  mrp?: number | null;
+  discountPercent?: number;
+  stock: number;
+  inStock: boolean;
+}
+
 export interface Product {
   id: number;
   name: string;
   description?: string | null;
   price: number;
+  mrp?: number | null;
+  discountPercent?: number;
   stock: number;
   inStock: boolean;
   imageUrl?: string | null;
@@ -28,6 +40,7 @@ export interface Product {
   unit?: string | null;
   reorderLevel?: number;
   stockStatus?: "HEALTHY" | "LOW_STOCK" | "OUT_OF_STOCK" | "OVERSTOCKED";
+  variants?: ProductVariant[];
 }
 
 export interface ProductRecommendation {
@@ -58,6 +71,8 @@ export interface PageResponse<T> {
 export interface CartItem {
   itemId: number;
   productId: number;
+  variantId?: number | null;
+  variantLabel?: string | null;
   name: string;
   price: number;
   quantity: number;
@@ -141,4 +156,8 @@ export interface StoreInfo {
   minOrderValue: number;
   deliveryFee: number;
   freeDeliveryAbove: number;
+  openTime?: string;
+  closeTime?: string;
+  isOpenNow?: boolean;
+  whatsappPhone?: string;
 }
